@@ -1049,6 +1049,112 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .note a:hover { color: var(--indigo); }
 
+/* ---------- 결과 아래: 이 계산과 함께 보면 좋은 글 ---------- */
+
+.rel-guides {
+  margin-top: 14px;
+  padding: 12px 12px 10px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.rg-h {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 9px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.rg-h::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--indigo);
+}
+.rg-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+}
+.rg-card {
+  position: relative;
+  display: block;
+  padding: 10px 30px 10px 11px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #FCFDFE;
+  transition: border-color .14s, box-shadow .14s;
+}
+.rg-card:hover {
+  border-color: var(--indigo);
+  box-shadow: 0 10px 20px -18px rgba(15, 23, 42, .55);
+}
+.rg-card:hover .rg-t { color: var(--indigo); }
+.rg-card:focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 1px;
+}
+.rg-tag {
+  display: inline-block;
+  margin-bottom: 4px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--indigo-soft);
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 1.5;
+  letter-spacing: .06em;
+  color: var(--indigo);
+  white-space: nowrap;
+}
+.rg-t {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.rg-d {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--slate5);
+}
+.rg-go {
+  position: absolute;
+  top: 50%;
+  right: 11px;
+  transform: translateY(-50%);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--indigo);
+}
+.rg-foot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+.rg-all {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--indigo);
+}
+.rg-all:hover { text-decoration: underline; text-underline-offset: 2px; }
+.rg-all:focus-visible {
+  outline: 2px solid var(--indigo);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
 /* ---------- 하단 기준 띠 ---------- */
 
 .strip {
@@ -1530,6 +1636,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .tab { font-size: 12px; padding: 13px 1px 11px; gap: 5px; }
   .form { padding: 18px 15px 16px; }
   .res { padding: 18px 15px 16px; }
+  .rel-guides { padding: 11px 10px 9px; }
+  .rg-card { padding: 9px 26px 9px 10px; }
+  .rg-t { font-size: 12px; }
+  .rg-d { font-size: 10.5px; }
+  .rg-go { right: 9px; }
   .f3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .f3 > .field:first-child { grid-column: 1 / -1; }
   .f2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }

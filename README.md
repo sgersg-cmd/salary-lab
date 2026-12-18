@@ -11,7 +11,7 @@
 ## 파일 구성
 
 ```
-index.html          계산기 5종 + 접힌 '계산 기준'(공식·FAQ) 본문
+index.html          계산기 5종 + 결과 아래 '이 계산과 함께 보면 좋은 글' 추천 링크 박스 + 접힌 '계산 기준'(공식·FAQ) 본문
 about.html          소개 (계산 기준, 운영 원칙)
 privacy.html        개인정보처리방침 (AdSense 대비 광고·쿠키 조항 포함)
 contact.html        문의
@@ -46,7 +46,7 @@ python3 -m http.server 8000
 python3 work/verify.py
 ```
 
-Playwright(Chromium)로 다섯 계산기의 값을 `work/ref_calc.py`가 독립 계산한 값과 비교하고, 탭 전환·키보드 이동·콤마 포맷·초기화·단위 전환·모바일 가로 스크롤·콘솔 오류를 확인합니다. 확정 디자인 요소(브랜드명·색·비율 막대·범례·비교표)와 데스크톱·모바일 5개 탭 가로 넘침도 함께 봅니다. `python3 work/verify_guide.py`(정보 글 2편·CTA), `python3 work/verify_nav_guides.py`(상단 메뉴 6개·정보 글 목록), 배포 후 `python3 work/verify_live_nav.py --wait`(라이브 확인)를 함께 돌립니다. 결과는 `work/verify-report.json`, 화면은 `work/*.png`(최종 화면은 `work/live-desktop.png`·`work/live-mobile.png`)에 저장됩니다.
+Playwright(Chromium)로 다섯 계산기의 값을 `work/ref_calc.py`가 독립 계산한 값과 비교하고, 탭 전환·키보드 이동·콤마 포맷·초기화·단위 전환·모바일 가로 스크롤·콘솔 오류를 확인합니다. 확정 디자인 요소(브랜드명·색·비율 막대·범례·비교표)와 데스크톱·모바일 5개 탭 가로 넘침도 함께 봅니다. `python3 work/verify_related.py`(5개 탭 결과 아래 '이 계산과 함께 보면 좋은 글' 박스·결과 금액 아래 배치·추천 링크 클릭 이동·데스크톱 1280/모바일 390·360·320 가로 넘침), `python3 work/verify_guide.py`(정보 글 2편·CTA), `python3 work/verify_nav_guides.py`(상단 메뉴 6개·정보 글 목록), 배포 후 `python3 work/verify_live_nav.py --wait`(라이브 확인)를 함께 돌립니다. 결과는 `work/verify-report.json`, 화면은 `work/*.png`(최종 화면은 `work/live-desktop.png`·`work/live-mobile.png`)에 저장됩니다.
 
 공유 이미지를 다시 만들 때는 `python3 work/make_og.py`를 실행합니다.
 
@@ -77,7 +77,7 @@ Playwright(Chromium)로 다섯 계산기의 값을 `work/ref_calc.py`가 독립 
 
 1. 도메인 연결 후 2~3주 운영하며 색인을 만듭니다. (계산기 5종 + 접힌 계산 기준 5편이 `index.html`에, 정보 글 2편은 `guides/index.html`에 있습니다)
 2. Search Console에 사이트와 `sitemap.xml`을 등록합니다.
-3. `index.html` `<head>`의 AdSense 주석을 풀고 `ca-pub-XXXXXXXXXXXXXXXX`을 본인 게시자 ID로 바꿉니다. 광고 단위는 결과 카드와 가이드 사이에 넣으면 계산을 방해하지 않습니다.
+3. `index.html` `<head>`의 AdSense 주석을 풀고 `ca-pub-XXXXXXXXXXXXXXXX`을 본인 게시자 ID로 바꿉니다. 광고 단위는 입력칸과 결과 금액 사이에는 넣지 말고(결과 금액 아래에 배치), 계산기 카드 바깥쪽에만 넣습니다.
 4. `privacy.html` 3항(쿠키·제3자 광고)은 광고 게재를 시작해도 그대로 두면 됩니다. 광고가 실제로 붙은 뒤 문구를 지우면 정책 위반이 됩니다.
 5. 문의 이메일은 `sgersg@naver.com`으로 바꿔 두었습니다(2026-12-18). AdSense 심사에서 확인하는 항목입니다.
 
