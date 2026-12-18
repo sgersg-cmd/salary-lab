@@ -1049,6 +1049,26 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .note a:hover { color: var(--indigo); }
 
+/* 결과 아래 신뢰·고지 한 줄 */
+.trust-line {
+  margin: 7px 0 0;
+  font-size: 10px;
+  line-height: 1.7;
+  color: var(--slate4);
+}
+.trust-line .tl-b {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--indigo-soft);
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  color: var(--indigo);
+  white-space: nowrap;
+}
+
 /* ---------- 결과 아래: 이 계산과 함께 보면 좋은 글 ---------- */
 
 .rel-guides {
