@@ -45,6 +45,7 @@
   --white: #fff;
   --mono: "SFMono-Regular", ui-monospace, "D2Coding", Menlo, Consolas, monospace;
   --radius: 16px;
+  --top-gap: 28px; /* 헤더 아래 첫 콘텐츠 위 여백 — 메인 .hero와 모든 서브페이지 .wrap.page가 같은 값을 씁니다 */
 }
 
 * { box-sizing: border-box; }
@@ -199,7 +200,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* ---------- 첫 화면 ---------- */
 
 .hero {
-  padding: 28px 0 14px;
+  padding: var(--top-gap) 0 14px;
 }
 
 .kick {
@@ -1295,7 +1296,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ---------- 안내 페이지 ---------- */
 
-.page { padding-top: 34px; }
+/* .wrap 의 가로 패딩 규칙(모바일 포함)이 padding-top을 지우지 않도록 .wrap.page 로 지정 */
+.wrap.page { padding-top: var(--top-gap); }
 .page h1 {
   margin: 6px 0 0;
   font-size: 30px;
@@ -1434,7 +1436,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .nav { margin-top: 8px; gap: 12px; }
   .brand .nm { font-size: 16px; }
   .wrap { padding: 0 14px; }
-  .hero { padding: 22px 0 16px; }
+  :root { --top-gap: 22px; }
+  .hero { padding: var(--top-gap) 0 16px; }
   .hero h1 { font-size: 26px; line-height: 1.26; }
   .hero .lede { font-size: 13.5px; }
   .tabs { padding: 0 15px; gap: 18px; }
