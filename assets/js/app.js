@@ -430,8 +430,8 @@
     setRow('#s-row-local', -f.local);
     setRow('#s-row-total', f.deductions);
 
-    setText('#s-sub', empty ? '연봉을 입력하면 통장에 들어오는 돈이 계산됩니다.'
-      : '세금 떼기 전 월급 ' + fmt(f.monthlyGross) + '원에서 ' + fmt(f.deductions) + '원을 뺀 금액');
+    setText('#s-sub', empty ? '연봉을 입력하면 실수령액이 계산됩니다.'
+      : '세전 월급 ' + fmt(f.monthlyGross) + '원에서 4대보험·세금 ' + fmt(f.deductions) + '원을 뺀 금액');
     setText('#s-effective', empty ? '—' : rate(f.effective));
     setText('#s-annual-net', empty ? '—' : won(f.net * 12));
 
@@ -441,8 +441,8 @@
     } else {
       var up = salaryFigures(annual + 1000000, meal, dependents, children);
       var delta = up.net - f.net;
-      msg = '연봉을 100만 원 올리면 통장에 들어오는 돈은 한 달에 약 <strong>' + fmt(delta) + '원</strong> 늘어납니다. ' +
-        '4대보험료와 세금도 함께 늘어서, 인상분의 ' + rate(delta / (1000000 / 12) * 100) + '만 손에 들어옵니다.';
+      msg = '연봉을 100만 원 올리면 실수령액은 한 달에 약 <strong>' + fmt(delta) + '원</strong> 늘어납니다. ' +
+        '4대보험료와 세금도 함께 늘어서, 인상분의 ' + rate(delta / (1000000 / 12) * 100) + '만 손에 남습니다.';
     }
     var insight = $('#s-insight');
     if (insight) insight.innerHTML = msg;
@@ -498,18 +498,18 @@
     setText('#a-row-days', days + '일');
     setRow('#a-row-total', pay);
 
-    setText('#a-sub', wage > 0 ? '하루 값 ' + fmt(daily) + '원 × ' + days + '일'
-      : '매달 고정으로 받는 돈을 입력하면 계산됩니다.');
+    setText('#a-sub', wage > 0 ? '1일 통상임금 ' + fmt(daily) + '원 × ' + days + '일'
+      : '통상임금을 입력하면 계산됩니다.');
     setText('#a-daily', wage > 0 ? won(daily) : '—');
     setText('#a-hourly', wage > 0 ? won(hourly) : '—');
 
     var msg;
     if (wage <= 0) {
-      msg = '매달 고정으로 받는 돈을 입력하면 하루 값과 연차수당이 계산됩니다.';
+      msg = '통상임금을 입력하면 1일 통상임금과 연차수당이 계산됩니다.';
     } else {
       var increase = (wage + 100000) / RATE.monthHours * hours;
       msg = '연차를 하루 더 남기면 <strong>' + fmt(daily) + '원</strong>을 받습니다. ' +
-        '매달 고정으로 받는 돈이 10만 원 오르면 하루 값은 ' + fmt(increase - daily) + '원 늘어납니다.';
+        '통상임금이 10만 원 오르면 1일 통상임금은 ' + fmt(increase - daily) + '원 늘어납니다.';
     }
     var insight = $('#a-insight');
     if (insight) insight.innerHTML = msg;
@@ -567,7 +567,7 @@
     setRow('#u-row-total', total);
 
     setText('#u-sub', empty ? '퇴직 전 3개월 평균 월급을 입력하면 계산됩니다.'
-      : '하루 ' + fmt(daily) + '원 × ' + days + '일');
+      : '1일 ' + fmt(daily) + '원 × ' + days + '일');
     setText('#u-daily', won(daily));
     setText('#u-days', days + '일');
 
@@ -581,7 +581,7 @@
         '월급이 ' + fmt(Math.ceil(minMonth / 1000) * 1000) + '원을 넘으면 월급의 60%가 이보다 커집니다.';
     } else if (daily === RATE.unempMax) {
       msg = '이 조건에서는 최대 금액인 <strong>' + fmt(RATE.unempMax) + '원</strong>이 적용됩니다. ' +
-        '월급이 ' + fmt(Math.floor(maxMonth / 1000) * 1000) + '원을 넘으면 더 올라가도 하루 금액은 같습니다.';
+        '월급이 ' + fmt(Math.floor(maxMonth / 1000) * 1000) + '원을 넘으면 더 올라가도 1일 구직급여는 같습니다.';
     } else {
       msg = '월급의 60%인 <strong>' + fmt(daily) + '원</strong>이 그대로 적용됩니다. ' +
         '이 구간은 월급 ' + fmt(Math.ceil(minMonth / 1000) * 1000) + '~' + fmt(Math.floor(maxMonth / 1000) * 1000) + '원 사이입니다.';
@@ -669,13 +669,13 @@
     setRow('#l-row-total', f ? f.total : 0);
 
     setText('#l-sub', empty || !f ? '대출금액과 기간을 입력하면 계산됩니다.'
-      : '매달 평균 ' + fmt(f.avg) + '원 · 총 ' + months + '번');
+      : '월 평균 납입액 ' + fmt(f.avg) + '원 · 총 ' + months + '회');
     setText('#l-avg', f ? won(f.avg) : '—');
     setText('#l-interest', f ? fmt(f.interest) : '—');
 
     var msg;
     if (empty || !f) {
-      msg = '대출금액과 기간을 입력하면 첫 달 내는 돈과 총이자가 계산됩니다.';
+      msg = '대출금액과 기간을 입력하면 첫 달 납입액과 총이자가 계산됩니다.';
     } else {
       var others = ['ep', 'principal', 'bullet'].filter(function (m) { return m !== method; });
       var alt = loanFigures(principal, annualRate, months, others[0]);
@@ -684,10 +684,10 @@
       if (Math.abs(diff) < 1) {
         msg = '비교할 다른 방식이 없습니다.';
       } else if (diff > 0) {
-        msg = names[others[0]] + '으로 갚으면 총이자가 <strong>' + fmt(diff) + '원</strong> 적고, 첫 달 내는 돈은 ' +
+        msg = names[others[0]] + '으로 갚으면 총이자가 <strong>' + fmt(diff) + '원</strong> 적고, 첫 달 납입액은 ' +
           fmt(Math.abs(alt.first - f.first)) + '원 ' + (alt.first > f.first ? '많습니다' : '적습니다') + '.';
       } else {
-        msg = names[others[0]] + '보다 총이자가 <strong>' + fmt(-diff) + '원</strong> 적습니다. 대신 첫 달 내는 돈이 ' +
+        msg = names[others[0]] + '보다 총이자가 <strong>' + fmt(-diff) + '원</strong> 적습니다. 대신 첫 달 납입액이 ' +
           fmt(Math.abs(f.first - alt.first)) + '원 ' + (f.first > alt.first ? '많습니다' : '적습니다') + '.';
       }
     }
@@ -765,13 +765,41 @@
   } else if (!window.location.hash || window.location.hash === '#') {
     selectTab('salary', true);
   } else {
-    // #guides 같은 탭이 아닌 앵커로 들어온 경우 해시를 덮어쓰지 않는다
+    // #basis·#guide-salary 같은 탭이 아닌 앵커로 들어온 경우 해시를 덮어쓰지 않는다
     selectTab('salary', false);
+  }
+
+  /* ---------- 계산 기준 접기: 앵커로 이동하면 펼쳐서 보여 준다 ---------- */
+  var basisDetails = document.querySelector('.basis-details');
+  function openBasisIfAnchor(hash) {
+    if (!basisDetails || !hash) return null;
+    if (hash !== '#basis' && hash.indexOf('#guide-') !== 0) return null;
+    basisDetails.open = true;
+    return document.querySelector(hash);
+  }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href');
+    var target = openBasisIfAnchor(href);
+    if (target) {
+      e.preventDefault();
+      if (window.history && window.history.replaceState) window.history.replaceState(null, '', href);
+      target.scrollIntoView();
+    }
+  });
+
+  var firstBasisTarget = openBasisIfAnchor(window.location.hash);
+  if (firstBasisTarget) {
+    setTimeout(function () { firstBasisTarget.scrollIntoView(); }, 0);
   }
 
   window.addEventListener('hashchange', function () {
     var name = tabFromHash();
     if (name) selectTab(name, false);
+    var basisTarget = openBasisIfAnchor(window.location.hash);
+    if (basisTarget) basisTarget.scrollIntoView();
   });
 
   recalc();

@@ -58,7 +58,7 @@
       <a href="#annual" data-goto-tab="annual">연차수당</a>
       <a href="#unemployment" data-goto-tab="unemployment">실업급여</a>
       <a href="#loan" data-goto-tab="loan">대출이자</a>
-      <a href="#guides">절세·지원금</a>
+      <a href="guides/index.html">정보 글</a>
     </nav>
     <nav class="util" aria-label="사이트 안내">
       <a href="about.html">소개</a>
@@ -74,7 +74,7 @@
     <section class="hero">
       <p class="kick">2026년 12월 기준</p>
       <h1>계약서의 연봉과<br><span>통장의 월급</span>은 다릅니다.</h1>
-      <p class="lede">연봉이나 월급을 넣으면 <b>4대보험(국민연금·건강·고용·장기요양)</b>과 세금을 뺀 <b>통장에 들어오는 돈</b>을 바로 보여 드립니다. 아래에서 계산기를 고르고 숫자만 넣어 보세요.</p>
+      <p class="lede">연봉이나 월급을 넣으면 <b>4대보험(국민연금·건강·고용·장기요양)</b>과 세금을 뺀 <b>실수령액(통장에 들어오는 돈)</b>을 바로 보여 드립니다. 아래에서 계산기를 고르고 숫자만 넣어 보세요.</p>
     </section>
 
     <section class="calc" aria-label="계산기">
@@ -94,7 +94,7 @@
             <form class="form" autocomplete="off" onsubmit="return false">
               <div class="sec">
                 <h2>내 연봉 넣기</h2>
-                <p>세금 떼기 전 금액</p>
+                <p>세전 금액</p>
               </div>
 
               <div class="fields">
@@ -122,7 +122,7 @@
                 <div class="f3">
                   <div class="field">
                     <div class="field-label">
-                      <label for="s-meal">세금 안 떼는 밥값</label>
+                      <label for="s-meal">비과세 식대 (세금 안 떼는 밥값)</label>
                       <span class="field-hint">월 20만 원까지</span>
                     </div>
                     <div class="box">
@@ -145,19 +145,19 @@
                     </div>
                   </div>
                 </div>
-                <p class="foot">회사가 식사를 따로 주지 않고 돈으로 주는 밥값은 월 20만 원까지 세금을 떼지 않습니다. 부양가족은 본인을 포함해 넣고, 자녀는 9세 이상부터 세금이 더 줄어듭니다.</p>
+                <p class="foot">회사가 식사를 따로 주지 않고 돈으로 주는 식대는 월 20만 원까지 세금을 떼지 않습니다. 부양가족은 본인을 포함해 넣고, 자녀는 9세 이상부터 세금이 더 줄어듭니다.</p>
               </div>
 
               <div class="divider"></div>
 
               <div class="sec">
-                <h2>월급에서 빠지는 돈</h2>
+                <h2>공제 내역 (빠지는 돈)</h2>
                 <p>내가 내는 몫</p>
               </div>
-              <p class="foot sec-foot">국민연금은 기준소득월액 410,000~6,590,000원 범위에서, 건강보험료는 세금 안 떼는 밥값을 뺀 월급에 붙습니다. 회사가 내는 몫은 넣지 않았습니다.</p>
+              <p class="foot sec-foot">국민연금은 기준소득월액 410,000~6,590,000원 범위에서, 건강보험료는 비과세 식대를 뺀 월급에 붙습니다. 회사가 내는 몫은 넣지 않았습니다.</p>
 
               <div class="band">
-                <div class="band-h"><span>같은 조건, 다른 연봉</span><span>통장에 들어오는 돈</span><span>빠지는 비율</span></div>
+                <div class="band-h"><span>같은 조건, 다른 연봉</span><span>실수령액</span><span>공제율</span></div>
                 <div class="band-rows" id="s-band-rows"></div>
               </div>
 
@@ -167,23 +167,23 @@
               </div>
             </form>
 
-            <aside class="res" aria-label="통장에 들어오는 돈 계산 결과">
+            <aside class="res" aria-label="실수령액 계산 결과">
               <div class="res-top">
-                <span class="lb">통장에 들어오는 돈</span>
+                <span class="lb">실수령액 (통장에 들어오는 돈)</span>
                 <span class="cap">한 달 · 4대보험·세금 뗀 뒤</span>
               </div>
               <p class="result-main" data-result="salary" aria-live="polite"><span id="s-net">3,591,397</span><span class="w">원</span></p>
-              <p class="res-sub" id="s-sub">세금 떼기 전 월급 4,166,667원에서 575,270원을 뺀 금액</p>
+              <p class="res-sub" id="s-sub">세전 월급 4,166,667원에서 4대보험·세금 575,270원을 뺀 금액</p>
 
               <div class="bar-wrap">
-                <div class="bar" role="img" aria-label="통장에 들어오는 돈과 빠지는 돈 비율">
+                <div class="bar" role="img" aria-label="실수령액과 공제액 비율">
                   <i class="a" id="s-seg-net" style="width:86.2%"></i>
                   <i class="b" id="s-seg-ins" style="width:9.2%"></i>
                   <i class="c" id="s-seg-tax" style="width:4.6%"></i>
                 </div>
                 <ul class="legend">
                   <li class="lg">
-                    <div class="k"><i class="a"></i>통장 입금</div>
+                    <div class="k"><i class="a"></i>실수령액</div>
                     <div class="v"><span id="s-lg-net">3,591,397</span><small id="s-pc-net">86.2%</small></div>
                   </li>
                   <li class="lg">
@@ -198,24 +198,24 @@
               </div>
 
               <div class="tbl">
-                <div class="tr th"><span class="k">빠지는 돈</span><span class="r">요율</span><span class="v">금액</span></div>
-                <div class="tr"><span class="k">세금 떼기 전 월급</span><span class="r">÷ 12</span><span class="v" id="s-row-gross">4,166,667원</span></div>
+                <div class="tr th"><span class="k">공제 항목</span><span class="r">요율</span><span class="v">금액</span></div>
+                <div class="tr"><span class="k">세전 월급</span><span class="r">÷ 12</span><span class="v" id="s-row-gross">4,166,667원</span></div>
                 <div class="tr"><span class="k">국민연금</span><span class="r">4.75%</span><span class="v" id="s-row-pension">−188,410원</span></div>
                 <div class="tr"><span class="k">건강보험</span><span class="r">3.595%</span><span class="v" id="s-row-health">−142,600원</span></div>
                 <div class="tr"><span class="k">장기요양보험</span><span class="r">13.14%</span><span class="v" id="s-row-ltc">−18,730원</span></div>
                 <div class="tr"><span class="k">고용보험</span><span class="r">0.9%</span><span class="v" id="s-row-employ">−35,690원</span></div>
                 <div class="tr"><span class="k">소득세</span><span class="r">간이세액</span><span class="v" id="s-row-tax">−172,590원</span></div>
                 <div class="tr"><span class="k">지방소득세</span><span class="r">10%</span><span class="v" id="s-row-local">−17,250원</span></div>
-                <div class="tr sum"><span class="k">빠지는 돈 합계</span><span class="r" id="s-effective">13.8%</span><span class="v" id="s-row-total">575,270원</span></div>
+                <div class="tr sum"><span class="k">공제 합계</span><span class="r" id="s-effective">13.8%</span><span class="v" id="s-row-total">575,270원</span></div>
               </div>
 
               <div class="res-meta">
-                <span>1년 통장에 들어오는 돈</span>
+                <span>1년 실수령액</span>
                 <b id="s-annual-net">43,096,764원</b>
               </div>
 
-              <div class="insight" id="s-insight">연봉을 100만 원 올리면 통장에 들어오는 돈은 한 달에 약 <strong>64,673원</strong> 늘어납니다. 4대보험료와 세금도 함께 늘어서, 인상분의 77.6%만 손에 들어옵니다.</div>
-              <p class="note">소득세는 연말정산 구조로 계산한 어림값입니다. 카드·의료비·연금저축처럼 세금을 더 줄이는 항목은 넣지 않았습니다. 4대보험은 국민연금·건강보험·고용보험·장기요양보험 네 가지이고, 회사가 내는 몫은 빼고 계산했습니다. <a href="#guide-salary">계산 근거 보기</a></p>
+              <div class="insight" id="s-insight">연봉을 100만 원 올리면 실수령액은 한 달에 약 <strong>64,673원</strong> 늘어납니다. 4대보험료와 세금도 함께 늘어서, 인상분의 77.6%만 손에 남습니다.</div>
+              <p class="note">소득세는 연말정산 구조로 계산한 추정값입니다. 카드·의료비·연금저축처럼 세금을 더 줄이는 항목은 넣지 않았습니다. 4대보험은 국민연금·건강보험·고용보험·장기요양보험 네 가지이고, 회사가 내는 몫은 빼고 계산했습니다. <a href="#guide-salary">계산 근거 보기</a></p>
             </aside>
           </div>
 
@@ -224,14 +224,14 @@
             <form class="form" autocomplete="off" onsubmit="return false">
               <div class="sec">
                 <h2>내 월급과 남은 연차</h2>
-                <p>세금 떼기 전 금액</p>
+                <p>세전 금액</p>
               </div>
 
               <div class="fields">
                 <div class="field">
                   <div class="field-label">
-                    <label for="a-wage">매달 고정으로 받는 돈</label>
-                    <span class="field-hint">통상임금 · 기본급 + 고정수당</span>
+                    <label for="a-wage">통상임금 (매달 고정으로 받는 돈)</label>
+                    <span class="field-hint">기본급 + 고정수당</span>
                   </div>
                   <div class="box">
                     <input id="a-wage" type="text" inputmode="numeric" value="3,000,000" data-money>
@@ -247,7 +247,7 @@
 
                 <div class="f2">
                   <div class="field">
-                    <div class="field-label"><label for="a-hours">하루 일하는 시간</label></div>
+                    <div class="field-label"><label for="a-hours">1일 소정근로시간</label></div>
                     <div class="box">
                       <input id="a-hours" class="sm" type="text" inputmode="numeric" value="8" data-count>
                       <span class="u">시간</span>
@@ -270,18 +270,19 @@
                     </div>
                   </div>
                 </div>
+                <p class="foot">1일 소정근로시간은 하루 일하기로 정한 시간입니다. 주 40시간제면 보통 8시간이고, 이 시간을 1일 통상임금에 곱합니다.</p>
               </div>
 
               <div class="divider"></div>
 
               <div class="sec">
-                <h2>하루 값 계산 기준</h2>
+                <h2>1일 통상임금 계산 기준</h2>
                 <p>주 40시간제 · 월 209시간</p>
               </div>
 
               <div class="memo">
                 <ul class="memo-list">
-                  <li>기본급, 직책·자격수당처럼 매달 조건 없이 나오는 수당은 매달 고정으로 받는 돈(통상임금)에 넣습니다.</li>
+                  <li>기본급, 직책·자격수당처럼 매달 조건 없이 나오는 수당은 통상임금(매달 고정으로 받는 돈)에 넣습니다.</li>
                   <li>성과급, 연장근로수당, 실제 사용한 만큼 받는 출장비는 빠집니다.</li>
                   <li>한 달 기준 근로시간은 주 40시간제의 209시간으로 계산합니다.</li>
                 </ul>
@@ -301,13 +302,13 @@
             <aside class="res" aria-label="연차수당 계산 결과">
               <div class="res-top">
                 <span class="lb">예상 연차수당</span>
-                <span class="cap">세금 떼기 전 금액</span>
+                <span class="cap">세전 금액</span>
               </div>
               <p class="result-main" data-result="annual" aria-live="polite"><span id="a-pay">574,163</span><span class="w">원</span></p>
-              <p class="res-sub" id="a-sub">하루 값 114,833원 × 5일</p>
+              <p class="res-sub" id="a-sub">1일 통상임금 114,833원 × 5일</p>
 
               <div class="bar-wrap">
-                <div class="bar" role="img" aria-label="매달 고정으로 받는 돈 대비 연차수당 비중">
+                <div class="bar" role="img" aria-label="통상임금 대비 연차수당 비중">
                   <i class="a" id="a-seg-pay" style="width:19.1%"></i>
                   <i class="rest" id="a-seg-rest" style="width:80.9%"></i>
                 </div>
@@ -317,7 +318,7 @@
                     <div class="v"><span id="a-lg-pay">574,163</span><small id="a-pc-pay">19.1%</small></div>
                   </li>
                   <li class="lg">
-                    <div class="k"><i class="rest"></i>매달 고정으로 받는 돈</div>
+                    <div class="k"><i class="rest"></i>통상임금</div>
                     <div class="v"><span id="a-lg-wage">3,000,000</span><small id="a-pc-wage">100%</small></div>
                   </li>
                 </ul>
@@ -325,27 +326,27 @@
 
               <div class="tbl">
                 <div class="tr th"><span class="k">항목</span><span class="r">계산</span><span class="v">금액</span></div>
-                <div class="tr"><span class="k">매달 고정으로 받는 돈</span><span class="r">기본+고정</span><span class="v" id="a-row-wage">3,000,000원</span></div>
+                <div class="tr"><span class="k">통상임금</span><span class="r">기본+고정</span><span class="v" id="a-row-wage">3,000,000원</span></div>
                 <div class="tr"><span class="k">한 달 기준 시간</span><span class="r">40h/주</span><span class="v" id="a-row-hours">209시간</span></div>
-                <div class="tr"><span class="k">시간당 받는 돈</span><span class="r">÷ 209</span><span class="v" id="a-row-hourly">14,354원</span></div>
-                <div class="tr"><span class="k">하루 값</span><span class="r" id="a-row-calcd">× 8h</span><span class="v" id="a-row-daily">114,833원</span></div>
+                <div class="tr"><span class="k">시간급 통상임금</span><span class="r">÷ 209</span><span class="v" id="a-row-hourly">14,354원</span></div>
+                <div class="tr"><span class="k">1일 통상임금</span><span class="r" id="a-row-calcd">× 8h</span><span class="v" id="a-row-daily">114,833원</span></div>
                 <div class="tr"><span class="k">남은 연차</span><span class="r">일</span><span class="v" id="a-row-days">5일</span></div>
-                <div class="tr sum"><span class="k">연차수당 합계</span><span class="r">세금 전</span><span class="v" id="a-row-total">574,163원</span></div>
+                <div class="tr sum"><span class="k">연차수당 합계</span><span class="r">세전</span><span class="v" id="a-row-total">574,163원</span></div>
               </div>
 
               <div class="kv">
                 <div>
-                  <div class="k">하루 값</div>
+                  <div class="k">1일 통상임금</div>
                   <div class="v" id="a-daily">114,833원</div>
                 </div>
                 <div>
-                  <div class="k">시간당 받는 돈</div>
+                  <div class="k">시간급 통상임금</div>
                   <div class="v" id="a-hourly">14,354원</div>
                 </div>
               </div>
 
-              <div class="insight" id="a-insight">연차를 하루 더 남기면 <strong>114,833원</strong>을 받습니다. 매달 고정으로 받는 돈이 10만 원 오르면 하루 값은 3,828원 늘어납니다.</div>
-              <p class="note">세금 떼기 전 금액입니다. 실제로 받을 때는 급여에 합쳐 소득세와 4대보험료가 함께 빠집니다. 회사 규정과 취업규칙에 따라 계산 기준이 달라질 수 있습니다. <a href="#guide-annual">계산 근거 보기</a></p>
+              <div class="insight" id="a-insight">연차를 하루 더 남기면 <strong>114,833원</strong>을 받습니다. 통상임금이 10만 원 오르면 1일 통상임금은 3,828원 늘어납니다.</div>
+              <p class="note">세전 금액입니다. 실제로 받을 때는 급여에 합쳐 소득세와 4대보험료가 함께 빠집니다. 회사 규정과 취업규칙에 따라 계산 기준이 달라질 수 있습니다. <a href="#guide-annual">계산 근거 보기</a></p>
             </aside>
           </div>
 
@@ -354,14 +355,14 @@
             <form class="form" autocomplete="off" onsubmit="return false">
               <div class="sec">
                 <h2>내 퇴직 조건 넣기</h2>
-                <p>세금 떼기 전 금액</p>
+                <p>세전 금액</p>
               </div>
 
               <div class="fields">
                 <div class="field">
                   <div class="field-label">
                     <label for="u-pay">퇴직 전 3개월 평균 월급</label>
-                    <span class="field-hint">세금 떼기 전</span>
+                    <span class="field-hint">세전</span>
                   </div>
                   <div class="box">
                     <input id="u-pay" type="text" inputmode="numeric" value="3,000,000" data-money>
@@ -418,7 +419,7 @@
               </div>
 
               <div class="band mid">
-                <div class="band-h"><span>가입기간별</span><span>총 받는 돈</span><span>받는 날 수</span></div>
+                <div class="band-h"><span>가입기간별</span><span>총 수령액</span><span>수급일수</span></div>
                 <div class="band-rows" id="u-band-rows"></div>
               </div>
 
@@ -431,35 +432,35 @@
             <aside class="res" aria-label="실업급여 계산 결과">
               <div class="res-top">
                 <span class="lb">총 예상 수령액</span>
-                <span class="cap">세금 떼기 전 · 2026년 이직자</span>
+                <span class="cap">2026년 이직자 · 세전 기준</span>
               </div>
               <p class="result-main" data-result="unemployment" aria-live="polite"><span id="u-total">11,888,640</span><span class="w">원</span></p>
               <p class="res-sub" id="u-sub">1일 66,048원 × 180일</p>
 
               <div class="kv">
                 <div>
-                  <div class="k">하루 받는 돈</div>
+                  <div class="k">1일 구직급여 (하루 받는 돈)</div>
                   <div class="v" id="u-daily">66,048원</div>
                 </div>
                 <div>
-                  <div class="k">받을 수 있는 날 수</div>
+                  <div class="k">소정급여일수 (받을 수 있는 날 수)</div>
                   <div class="v" id="u-days">180일</div>
                 </div>
               </div>
 
               <div class="tbl">
                 <div class="tr th"><span class="k">항목</span><span class="r">계산</span><span class="v">값</span></div>
-                <div class="tr"><span class="k">3개월 평균 월급</span><span class="r">세금 전</span><span class="v" id="u-row-wage">3,000,000원</span></div>
-                <div class="tr"><span class="k">하루 기준액</span><span class="r">×3÷91.25</span><span class="v" id="u-row-base">98,630원</span></div>
-                <div class="tr"><span class="k">하루 기준액의 60%</span><span class="r">×60%</span><span class="v" id="u-row-raw">59,178원</span></div>
+                <div class="tr"><span class="k">3개월 평균 월급</span><span class="r">세전</span><span class="v" id="u-row-wage">3,000,000원</span></div>
+                <div class="tr"><span class="k">1일 기초일액</span><span class="r">×3÷91.25</span><span class="v" id="u-row-base">98,630원</span></div>
+                <div class="tr"><span class="k">1일 기초일액의 60%</span><span class="r">×60%</span><span class="v" id="u-row-raw">59,178원</span></div>
                 <div class="tr"><span class="k">적용 기준</span><span class="r">상·하한</span><span class="v" id="u-row-apply">하한 적용</span></div>
-                <div class="tr"><span class="k">하루 받는 돈</span><span class="r">적용</span><span class="v" id="u-row-daily">66,048원</span></div>
-                <div class="tr"><span class="k">받을 수 있는 날 수</span><span class="r">별표 1</span><span class="v" id="u-row-days">180일</span></div>
-                <div class="tr sum"><span class="k">총 예상 수령액</span><span class="r">세금 전</span><span class="v" id="u-row-total">11,888,640원</span></div>
+                <div class="tr"><span class="k">1일 구직급여</span><span class="r">적용</span><span class="v" id="u-row-daily">66,048원</span></div>
+                <div class="tr"><span class="k">소정급여일수</span><span class="r">별표 1</span><span class="v" id="u-row-days">180일</span></div>
+                <div class="tr sum"><span class="k">총 예상 수령액</span><span class="r">세전</span><span class="v" id="u-row-total">11,888,640원</span></div>
               </div>
 
               <div class="insight" id="u-insight">이 조건에서는 최소 금액인 <strong>66,048원</strong>이 적용됩니다. 월급이 <strong>3,349,000원</strong>을 넘으면 월급의 60%가 이보다 커집니다.</div>
-              <p class="note">2026년 1월 1일 이후 이직자 기준입니다. 하루 기준액은 퇴직 전 3개월 월급을 하루 단위로 나눈 금액이고, 받을 수 있는 날 수는 나이와 고용보험 가입기간으로 정해집니다. 실제 수급 자격과 금액은 고용센터가 정합니다. <a href="#guide-unemployment">계산 근거 보기</a></p>
+              <p class="note">2026년 1월 1일 이후 이직자 기준입니다. 1일 기초일액은 퇴직 전 3개월 월급을 하루 단위로 나눈 금액이고, 소정급여일수는 나이와 고용보험 가입기간으로 정해집니다. 실제 수급 자격과 금액은 고용센터가 정합니다. <a href="#guide-unemployment">계산 근거 보기</a></p>
             </aside>
           </div>
 
@@ -468,7 +469,7 @@
             <form class="form" autocomplete="off" onsubmit="return false">
               <div class="sec">
                 <h2>내 대출 조건 넣기</h2>
-                <p>빌린 금액 기준</p>
+                <p>대출 원금 기준</p>
               </div>
 
               <div class="fields">
@@ -521,26 +522,26 @@
                 </div>
 
                 <div class="field">
-                  <div class="field-label"><label id="l-method-label">갚는 방법</label></div>
+                  <div class="field-label"><label id="l-method-label">상환 방식 (갚는 방법)</label></div>
                   <div class="segmented" role="radiogroup" aria-labelledby="l-method-label">
                     <label><input type="radio" name="l-method" value="ep" checked><span>원리금균등</span></label>
                     <label><input type="radio" name="l-method" value="principal"><span>원금균등</span></label>
                     <label><input type="radio" name="l-method" value="bullet"><span>만기일시</span></label>
                   </div>
-                  <p class="foot">원리금균등은 매달 같은 금액, 원금균등은 원금을 똑같이 나눠 갚고 이자는 줄어듭니다. 만기일시는 이자만 내다가 만기에 원금을 갚습니다.</p>
+                  <p class="foot">원리금균등은 매달 같은 금액을 내고, 원금균등은 원금을 같은 금액으로 나누어 갚아 이자가 조금씩 줄어듭니다. 만기일시는 이자만 내다가 만기에 원금을 한꺼번에 갚습니다.</p>
                 </div>
               </div>
 
               <div class="divider"></div>
 
               <div class="sec">
-                <h2>갚는 방법 비교</h2>
+                <h2>상환 방식 비교</h2>
                 <p>같은 조건</p>
               </div>
               <p class="foot sec-foot">금리는 끝까지 그대로(고정금리), 원금을 미루는 기간 없이, 중도상환 없이 계산했습니다. 월 단위로 이자를 계산하며 은행의 원 단위 반올림과는 몇 원 차이가 날 수 있습니다.</p>
 
               <div class="band wide">
-                <div class="band-h"><span>갚는 방법별</span><span>총 이자</span><span>첫 달 내는 돈</span></div>
+                <div class="band-h"><span>상환 방식별</span><span>총 이자</span><span>첫 달 납입액</span></div>
                 <div class="band-rows" id="l-band-rows"></div>
               </div>
 
@@ -552,11 +553,11 @@
 
             <aside class="res" aria-label="대출이자 계산 결과">
               <div class="res-top">
-                <span class="lb">첫 달 내는 돈</span>
-                <span class="cap">빌린 돈 + 이자</span>
+                <span class="lb">첫 달 납입액 (첫 달 내는 돈)</span>
+                <span class="cap">원금 + 이자</span>
               </div>
               <p class="result-main" data-result="loan" aria-live="polite"><span id="l-first">1,520,056</span><span class="w">원</span></p>
-              <p class="res-sub" id="l-sub">매달 평균 1,520,056원 · 총 360번</p>
+              <p class="res-sub" id="l-sub">월 평균 납입액 1,520,056원 · 총 360회</p>
 
               <div class="bar-wrap">
                 <div class="bar" role="img" aria-label="총 상환액 중 원금과 이자 비율">
@@ -565,7 +566,7 @@
                 </div>
                 <ul class="legend two">
                   <li class="lg">
-                    <div class="k"><i class="a"></i>빌린 돈</div>
+                    <div class="k"><i class="a"></i>대출 원금</div>
                     <div class="v"><span id="l-lg-prin">300,000,000</span><small id="l-pc-prin">54.8%</small></div>
                   </li>
                   <li class="lg">
@@ -577,19 +578,19 @@
 
               <div class="tbl">
                 <div class="tr th"><span class="k">항목</span><span class="r">기준</span><span class="v">금액</span></div>
-                <div class="tr"><span class="k">빌린 돈</span><span class="r">원금</span><span class="v" id="l-row-amount">300,000,000원</span></div>
-                <div class="tr"><span class="k">첫 달 갚는 원금</span><span class="r" id="l-row-months">360회</span><span class="v" id="l-row-principal">395,056원</span></div>
+                <div class="tr"><span class="k">대출 원금 (빌린 돈)</span><span class="r">원금</span><span class="v" id="l-row-amount">300,000,000원</span></div>
+                <div class="tr"><span class="k">첫 달 납입 원금</span><span class="r" id="l-row-months">360회</span><span class="v" id="l-row-principal">395,056원</span></div>
                 <div class="tr"><span class="k">첫 달 이자</span><span class="r" id="l-row-rate">월 0.375%</span><span class="v" id="l-row-interest">1,125,000원</span></div>
                 <div class="tr"><span class="k">총 이자</span><span class="r">누적</span><span class="v" id="l-row-total-interest">247,220,135원</span></div>
-                <div class="tr sum"><span class="k">총 갚을 돈</span><span class="r">원금+이자</span><span class="v" id="l-row-total">547,220,135원</span></div>
+                <div class="tr sum"><span class="k">총 상환액 (총 갚을 돈)</span><span class="r">원금+이자</span><span class="v" id="l-row-total">547,220,135원</span></div>
               </div>
 
               <div class="res-meta">
-                <span>매달 평균 내는 돈</span>
+                <span>월 평균 납입액</span>
                 <b id="l-avg">1,520,056원</b>
               </div>
 
-              <div class="insight" id="l-insight">같은 조건에서 원금균등은 총이자가 <strong>203,062,500원</strong>으로 44,157,635원 적고, 첫 달 내는 돈은 1,958,333원입니다.</div>
+              <div class="insight" id="l-insight">같은 조건에서 원금균등은 총이자가 <strong>203,062,500원</strong>으로 44,157,635원 적고, 첫 달 납입액은 1,958,333원입니다.</div>
               <p class="note">금리는 끝까지 그대로(고정금리), 원금을 미루는 기간 없이, 중도상환 없이 계산했습니다. 변동금리·중도상환수수료·인지세는 넣지 않았습니다. <a href="#guide-loan">계산 근거 보기</a></p>
             </aside>
           </div>
@@ -601,60 +602,65 @@
     <div class="strip">
       <p class="p"><b>계산 기준</b> 2026년 12월 요율·세율 · 4대보험·소득세 반영 · 국세청 근로소득 간이세액표 구조</p>
       <div class="links">
-        <a href="#guides">계산식 자세히</a>
+        <a href="#basis">계산식 자세히</a>
         <a href="about.html">입력값은 서버로 전송되지 않습니다</a>
       </div>
     </div>
 
-    <section class="after-calc" aria-label="계산 예시와 적용 기준">
-      <p class="example">예를 들어 <b>세전 연봉 5,000만 원</b>은 매달 4,166,667원이지만, 4대보험과 세금을 빼면 통장에는 <b>3,591,397원</b>이 들어옵니다. 남은 연차의 값, 실업급여로 버틸 수 있는 기간, 대출에 붙는 총이자까지 같은 기준으로 계산합니다.</p>
-      <aside class="basis" aria-label="적용 기준">
-        <h2>적용 기준 · 2026년 12월</h2>
-        <dl>
-          <div><dt>국민연금</dt><dd>4.75%</dd></div>
-          <div><dt>건강보험</dt><dd>3.595%</dd></div>
-          <div><dt>장기요양</dt><dd>건보 × 13.14%</dd></div>
-          <div><dt>세금 안 떼는 밥값</dt><dd>월 20만 원</dd></div>
-          <div><dt>소득세</dt><dd>6 ~ 45%</dd></div>
-        </dl>
-      </aside>
+    <!-- ===== 정보 글 배너 ===== -->
+    <section class="more-guides" aria-label="정보 글">
+      <a href="guides/index.html">
+        <span class="mg-t">정보 글</span>
+        <span class="mg-d">연말정산·월세 세액공제처럼 월급과 얽힌 제도를 정리했습니다</span>
+        <span class="mg-go">정보 글 보러 가기 →</span>
+      </a>
     </section>
 
-    <!-- ===== 절세·지원금 ===== -->
-    <section class="guides" id="guides">
-      <div class="guides-head">
-        <h2>절세·지원금 읽을거리와 계산 근거</h2>
-        <nav class="toc" aria-label="절세·지원금 목차">
-          <a href="#guide-salary">연봉 실수령액</a>
-          <a href="#guide-annual">연차수당</a>
-          <a href="#guide-unemployment">실업급여</a>
-          <a href="#guide-loan">대출이자</a>
-          <a href="guides/rent-tax-credit-2026.html">월세 세액공제</a>
-        </nav>
-      </div>
+    <!-- ===== 계산 기준 (기본 접힘) ===== -->
+    <section class="basis-fold" aria-label="계산 기준">
+      <details class="basis-details" id="basis">
+        <summary>
+          <span class="bd-t">계산 기준 자세히 보기</span>
+          <span class="bd-s">4대보험 요율·소득세·통상임금·구직급여·대출 상환 공식과 예시</span>
+          <span class="bd-ic" aria-hidden="true"></span>
+        </summary>
+        <div class="basis-body">
+          <section class="after-calc" aria-label="계산 예시와 적용 기준">
+            <p class="example">예를 들어 <b>세전 연봉 5,000만 원</b>은 매달 4,166,667원이지만, 4대보험과 세금을 빼면 통장에는 <b>3,591,397원</b>이 들어옵니다. 남은 연차의 값, 실업급여로 버틸 수 있는 기간, 대출에 붙는 총이자까지 같은 기준으로 계산합니다.</p>
+            <aside class="basis" aria-label="적용 기준">
+              <h2>적용 기준 · 2026년 12월</h2>
+              <dl>
+                <div><dt>국민연금</dt><dd>4.75%</dd></div>
+                <div><dt>건강보험</dt><dd>3.595%</dd></div>
+                <div><dt>장기요양</dt><dd>건보 × 13.14%</dd></div>
+                <div><dt>비과세 식대</dt><dd>월 20만 원</dd></div>
+                <div><dt>소득세</dt><dd>6 ~ 45%</dd></div>
+              </dl>
+            </aside>
+          </section>
 
-      <div class="article-list" aria-label="절세·지원금 글">
-        <a class="article-card" href="guides/rent-tax-credit-2026.html">
-          <span class="tag">2026 연말정산</span>
-          <strong>2026년 연말정산 월세 세액공제 조건·한도 총정리</strong>
-          <span class="desc">총급여 8,000만 원 이하 무주택 세대주, 연 1,000만 원 한도, 17%·15% 공제율. 환급액 계산 예시와 서류 체크리스트까지.</span>
-          <span class="more">글 읽기 →</span>
-        </a>
-      </div>
+          <p class="guides-lede">위 계산기가 어떤 공식과 요율로 결과를 내는지 항목별로 정리했습니다. 2026년 12월 기준입니다.</p>
+          <nav class="toc" aria-label="계산 기준 목차">
+            <a href="#guide-salary">연봉 실수령액</a>
+            <a href="#guide-annual">연차수당</a>
+            <a href="#guide-unemployment">실업급여</a>
+            <a href="#guide-loan">대출이자</a>
+          </nav>
 
-      <article class="guide" id="guide-salary">
+          <article class="guide" id="guide-salary">
         <h2>1. 연봉 실수령액 — 계약서의 숫자와 통장의 숫자</h2>
         <p>연봉 5,000만 원을 계약하면 매달 416만 원이 들어온다고 생각하기 쉽습니다. 실제로는 359만 원 안팎입니다. 차이는 4대보험료와 소득세, 그리고 급여와 따로 받는 식대에서 생깁니다. 이 계산기는 2026년 요율로 그 차이를 항목별로 보여 줍니다.</p>
+        <p>먼저 말을 맞추면, <strong>세전 월급</strong>은 계약서에 적힌 세금 떼기 전 월급이고, <strong>비과세 식대</strong>는 월 20만 원까지 세금을 떼지 않는 밥값입니다. 4대보험료와 세금을 뺀 뒤 통장에 들어오는 돈은 <strong>실수령액</strong>이라 부릅니다.</p>
 
         <h3>계산식</h3>
         <div class="formula">
-          과세 월급여 = 월 급여 − 비과세 식대(월 20만 원까지)<br>
+          과세 월급여(세금이 붙는 월급) = 세전 월급 − 비과세 식대(월 20만 원까지)<br>
           국민연금 = 과세 월급여 × 4.75% <span class="muted">(기준소득월액 410만~659만 원)</span><br>
           건강보험 = 과세 월급여 × 3.595%<br>
           장기요양보험 = 건강보험료 × 13.14%<br>
           고용보험 = 과세 월급여 × 0.9%<br>
           소득세 = 연간 과세소득으로 구한 산출세액 ÷ 12 <span class="muted">(간이세액표 근사)</span><br>
-          실수령액 = 월 급여 − (4대보험료 + 소득세 + 지방소득세)
+          실수령액(통장에 들어오는 돈) = 세전 월급 − (4대보험료 + 소득세 + 지방소득세)
         </div>
 
         <h3>2026년 근로자 부담 요율</h3>
@@ -782,7 +788,7 @@
             </tbody>
           </table>
         </div>
-        <p>월 250만 원이면 하루 95,694원, 400만 원이면 153,110원입니다. 통상임금이 10만 원 오르면 하루 값은 약 3,828원, 5일이면 1만 9천 원가량 늘어납니다.</p>
+        <p>월 250만 원이면 하루 95,694원, 400만 원이면 153,110원입니다. 통상임금이 10만 원 오르면 1일 통상임금은 약 3,828원, 5일이면 1만 9천 원가량 늘어납니다.</p>
 
         <h3>연차수당을 받을 때 확인할 것</h3>
         <ul>
@@ -1002,6 +1008,8 @@
           </ul>
         </div>
       </article>
+        </div>
+      </details>
     </section>
 
   </div>
@@ -1019,7 +1027,7 @@
       </div>
       <nav class="footer-links" aria-label="사이트 안내">
         <a href="index.html">계산기</a>
-        <a href="#guides">절세·지원금</a>
+        <a href="guides/index.html">정보 글</a>
         <a href="about.html">소개</a>
         <a href="privacy.html">개인정보처리방침</a>
         <a href="contact.html">문의</a>

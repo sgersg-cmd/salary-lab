@@ -10,10 +10,11 @@
 ## 파일 구성
 
 ```
-index.html          계산기 4종 + 가이드/FAQ 본문
+index.html          계산기 4종 + 접힌 '계산 기준'(공식·FAQ) 본문
 about.html          소개 (계산 기준, 운영 원칙)
 privacy.html        개인정보처리방침 (AdSense 대비 광고·쿠키 조항 포함)
 contact.html        문의
+guides/index.html   정보 글 목록 페이지 (상단 '정보 글' 메뉴가 연결됨)
 guides/rent-tax-credit-2026.html   2026년 귀속 연말정산 월세 세액공제 조건·한도 가이드
 favicon.svg
 robots.txt
@@ -72,7 +73,7 @@ Playwright(Chromium)로 네 계산기의 값을 `work/ref_calc.py`가 독립 계
 
 ## AdSense 신청 전에
 
-1. 도메인 연결 후 2~3주 운영하며 색인을 만듭니다. (계산기 4종 + 가이드 4편이 이미 한 페이지에 들어 있습니다)
+1. 도메인 연결 후 2~3주 운영하며 색인을 만듭니다. (계산기 4종 + 접힌 계산 기준 4편이 `index.html`에, 정보 글 목록은 `guides/index.html`에 있습니다)
 2. Search Console에 사이트와 `sitemap.xml`을 등록합니다.
 3. `index.html` `<head>`의 AdSense 주석을 풀고 `ca-pub-XXXXXXXXXXXXXXXX`을 본인 게시자 ID로 바꿉니다. 광고 단위는 결과 카드와 가이드 사이에 넣으면 계산을 방해하지 않습니다.
 4. `privacy.html` 3항(쿠키·제3자 광고)은 광고 게재를 시작해도 그대로 두면 됩니다. 광고가 실제로 붙은 뒤 문구를 지우면 정책 위반이 됩니다.
