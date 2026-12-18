@@ -1,0 +1,5 @@
+# 내부 검증·스크린샷 폴더 (배포 제외)
+work/
+__pycache__/
+*.pyc
+.DS_Store
