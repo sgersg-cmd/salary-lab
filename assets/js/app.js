@@ -762,8 +762,11 @@
   var initial = tabFromHash();
   if (initial) {
     selectTab(initial, false);
-  } else {
+  } else if (!window.location.hash || window.location.hash === '#') {
     selectTab('salary', true);
+  } else {
+    // #guides 같은 탭이 아닌 앵커로 들어온 경우 해시를 덮어쓰지 않는다
+    selectTab('salary', false);
   }
 
   window.addEventListener('hashchange', function () {

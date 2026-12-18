@@ -1404,8 +1404,24 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 @media (max-width: 820px) {
   .wrap { padding: 0 20px; }
-  .nav { display: none; }
-  .badge { margin-left: auto; }
+  /* 모바일: 1행 브랜드·배지 / 2행 주요 메뉴(가이드 포함, 좁으면 가로 스크롤) */
+  .top-in { height: auto; flex-wrap: wrap; gap: 0 10px; padding-top: 10px; }
+  .brand { order: 1; }
+  .badge { order: 2; margin-left: auto; }
+  .nav {
+    order: 3;
+    flex: 0 0 100%;
+    width: 100%;
+    margin-left: 0;
+    margin-top: 9px;
+    gap: 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    border-top: 1px solid rgba(255, 255, 255, .1);
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { flex: none; padding: 10px 0 9px; }
   .brand .en { display: none; }
   .hero h1 { font-size: 30px; }
   .page h1 { font-size: 26px; }
@@ -1414,7 +1430,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 @media (max-width: 620px) {
   body { font-size: 14.5px; }
-  .top-in { height: 58px; gap: 10px; }
+  .top-in { height: auto; gap: 0 10px; padding-top: 9px; }
+  .nav { margin-top: 8px; gap: 14px; }
   .brand .nm { font-size: 16px; }
   .wrap { padding: 0 14px; }
   .hero { padding: 22px 0 16px; }
