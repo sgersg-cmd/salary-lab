@@ -163,6 +163,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   text-decoration: none;
   white-space: nowrap;
 }
+/* 상단 메뉴 라벨: 데스크톱은 전체 이름(.lg), 모바일은 짧은 이름(.sm) */
+.nav a .sm { display: none; }
 .nav a:hover { color: #E2E8F0; }
 .nav a.on { color: #fff; font-weight: 600; }
 .nav a.on::after {
@@ -482,6 +484,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
   white-space: nowrap;
 }
 .box .u.big { font-size: 12px; }
+
+/* 날짜 입력 (퇴직금 입사일·퇴사일) */
+.box.date { padding: 0 10px 0 12px; }
+.box input[type="date"] {
+  font-size: 14.5px;
+  font-weight: 600;
+  text-align: left;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+}
+.box input[type="date"]::-webkit-calendar-picker-indicator { opacity: .55; cursor: pointer; }
+#v-date-fields[hidden], #v-days-fields[hidden] { display: none; }
 
 /* 초기화 등 작은 버튼 */
 .reset {
@@ -844,6 +858,67 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-size: 9.5px;
   margin-left: 5px;
   letter-spacing: 0;
+}
+
+/* 퇴직금: 일시금 vs IRP 비교 카드 · 1년 미만 안내 */
+.irp {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.irp-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 9px 11px;
+  min-width: 0;
+}
+.irp-card.on {
+  background: var(--indigo-soft);
+  border-color: #C7D2FE;
+}
+.irp-card .k {
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--slate);
+  white-space: nowrap;
+}
+.irp-card .k span {
+  display: block;
+  font-weight: 400;
+  font-size: 9.5px;
+  color: var(--slate4);
+}
+.irp-card .v {
+  margin-top: 3px;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.irp-card.on .v { color: var(--indigo); }
+.irp-card .s {
+  margin-top: 2px;
+  font-size: 9.5px;
+  line-height: 1.45;
+  color: var(--slate4);
+}
+
+.res-warn {
+  margin: 8px 0 0;
+  padding: 8px 11px;
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  border-radius: 8px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #B91C1C;
+  font-weight: 600;
 }
 
 /* 핵심 수치 카드 (막대를 쓰지 않는 계산기) */
@@ -1382,6 +1457,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .report-body .tab-panel { grid-template-columns: minmax(0, 1fr) minmax(0, 396px); }
   .form { padding: 20px 22px 16px; }
   .res { padding: 18px 22px 14px; }
+  /* 메뉴가 6개가 되어 데스크톱 좁은 폭에서는 간격을 먼저 줄인다 */
+  .nav { gap: 18px; }
+  .top-in { gap: 14px; }
 }
 
 @media (max-width: 1080px) {
@@ -1422,6 +1500,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
     scrollbar-width: none;
     border-top: 1px solid rgba(255, 255, 255, .1);
   }
+  /* 6개 메뉴가 320px에서도 한 줄에 들어오도록 짧은 라벨로 바꾼다 */
+  .nav a .lg { display: none; }
+  .nav a .sm { display: inline; }
   .nav::-webkit-scrollbar { display: none; }
   .nav a { flex: none; padding: 12px 0 11px; }
   .brand .en { display: none; }
@@ -1434,13 +1515,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
   body { font-size: 14.5px; }
   .top-in { height: auto; gap: 0 10px; padding-top: 9px; }
   .nav { margin-top: 8px; gap: 12px; }
+  .nav a { font-size: 12px; }
   .brand .nm { font-size: 16px; }
   .wrap { padding: 0 14px; }
   :root { --top-gap: 22px; }
   .hero { padding: var(--top-gap) 0 16px; }
   .hero h1 { font-size: 26px; line-height: 1.26; }
   .hero .lede { font-size: 13.5px; }
-  .tabs { padding: 0 15px; gap: 18px; }
+  .tabs { padding: 0 15px; gap: 16px; }
   .tab { font-size: 12px; padding: 13px 1px 11px; gap: 5px; }
   .form { padding: 18px 15px 16px; }
   .res { padding: 18px 15px 16px; }
@@ -1476,9 +1558,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .site-footer .wrap { padding-top: 26px; padding-bottom: 30px; }
 }
 
-/* 초소형 화면(320 등): 메뉴 5개가 스크롤 없이 한 줄에 들어오도록 간격만 줄입니다 */
+/* 초소형 화면(320 등): 메뉴 6개가 스크롤 없이 한 줄에 들어오도록 간격만 줄입니다 */
 @media (max-width: 380px) {
-  .nav { gap: 10px; }
+  .nav { gap: 9px; }
+  .nav a { font-size: 11.5px; }
+  .tabs { gap: 11px; }
+  .tab { font-size: 11.5px; }
 }
 
 /* ---------- 추가 가이드 목록 (메인) ---------- */

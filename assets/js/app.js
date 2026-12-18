@@ -45,6 +45,12 @@
     's-meal': '200,000',
     's-dep': '1',
     's-child': '0',
+    'v-start': '2022-01-01',
+    'v-end': '2026-12-31',
+    'v-days': '1825',
+    'v-pay': '4,000,000',
+    'v-bonus': '',
+    'v-leave': '',
     'a-wage': '3,000,000',
     'a-hours': '8',
     'a-days': '5',
@@ -56,6 +62,8 @@
 
   var DEFAULTS_RADIO = {
     's-unit': 'annual',
+    'v-mode': 'date',
+    'v-payunit': 'month',
     'u-age': 'under',
     'l-unit': 'year',
     'l-method': 'ep'
@@ -276,6 +284,8 @@
         if (el) el.value = DEFAULTS_SELECT[id];
       });
       syncUnitLabel();
+      syncVPayUnit();
+      syncVMode();
       syncTermUnit();
       recalc();
     });
@@ -328,6 +338,56 @@
         }
       }
       syncTermUnit();
+      recalc();
+    });
+  });
+
+  /* ---------- 퇴직금: 입력 단위·기간 방식 ---------- */
+
+  function syncVPayUnit() {
+    var unit = checked('v-payunit');
+    var label = $('#v-pay-label');
+    var u = $('#v-pay-unit');
+    var pay = $('#v-pay');
+    if (label) label.textContent = unit === 'total' ? '최근 3개월 세전 급여 합계' : '월급 (세전)';
+    if (u) u.textContent = unit === 'total' ? '원 / 3개월' : '원 / 월';
+    if (pay) pay.setAttribute('aria-label', unit === 'total' ? '최근 3개월 세전 급여 합계' : '월급');
+  }
+
+  function syncVMode() {
+    var mode = checked('v-mode');
+    var dateFields = $('#v-date-fields');
+    var daysFields = $('#v-days-fields');
+    if (dateFields) dateFields.hidden = mode !== 'date';
+    if (daysFields) daysFields.hidden = mode !== 'days';
+  }
+
+  $$('input[name="v-payunit"]').forEach(function (radio) {
+    radio.addEventListener('change', function () {
+      var pay = $('#v-pay');
+      if (pay) {
+        var current = num(pay);
+        if (current > 0) {
+          var converted = radio.value === 'total' ? round0(current * 3) : round0(current / 3);
+          pay.value = converted.toLocaleString('ko-KR');
+        }
+      }
+      syncVPayUnit();
+      recalc();
+    });
+  });
+
+  $$('input[name="v-mode"]').forEach(function (radio) {
+    radio.addEventListener('change', function () {
+      if (radio.checked && radio.value === 'days') {
+        var s = parseYmd($('#v-start'));
+        var e = parseYmd($('#v-end'));
+        var daysEl = $('#v-days');
+        if (daysEl && s && e && e > s) {
+          daysEl.value = String(Math.round((e - s) / 86400000));
+        }
+      }
+      syncVMode();
       recalc();
     });
   });
@@ -472,6 +532,220 @@
         b: fmt(g.net) + '원',
         c: rate(g.effective),
         cur: Math.abs(a - annual) < 1
+      };
+    }));
+  }
+
+  /* ---------- 계산: 퇴직금 (2026년 근로기준법·소득세법) ---------- */
+
+  var DAY_MS = 86400000;
+
+  function parseYmd(el) {
+    var v = el ? String(el.value || '') : '';
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
+    if (!m) return null;
+    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    if (isNaN(d.getTime())) return null;
+    if (d.getUTCFullYear() !== +m[1] || d.getUTCMonth() !== +m[2] - 1 || d.getUTCDate() !== +m[3]) return null;
+    return d;
+  }
+
+  function ymdLabel(d) {
+    return (d.getUTCMonth() + 1) + '. ' + d.getUTCDate() + '.';
+  }
+
+  function threeMonthPeriod(end) {
+    var y = end.getUTCFullYear(), m = end.getUTCMonth(), d = end.getUTCDate();
+    var last = new Date(Date.UTC(y, m, d - 1));
+    var sm = m - 3, sy = y;
+    if (sm < 0) { sm += 12; sy -= 1; }
+    var dim = new Date(Date.UTC(sy, sm + 1, 0)).getUTCDate();
+    var start = new Date(Date.UTC(sy, sm, Math.min(d, dim)));
+    var days = Math.round((last - start) / DAY_MS) + 1;
+    return { start: start, end: last, days: days };
+  }
+
+  function yearsCeil(start, end) {
+    function anniv(yy) {
+      var fy = start.getUTCFullYear() + yy;
+      var dim = new Date(Date.UTC(fy, start.getUTCMonth() + 1, 0)).getUTCDate();
+      return new Date(Date.UTC(fy, start.getUTCMonth(), Math.min(start.getUTCDate(), dim)));
+    }
+    var y = end.getUTCFullYear() - start.getUTCFullYear();
+    if (anniv(y).getTime() > end.getTime()) y -= 1;
+    return anniv(y).getTime() === end.getTime() ? y : y + 1;
+  }
+
+  function yearDeduction(y) {
+    if (y <= 5) return 1000000 * y;
+    if (y <= 10) return 5000000 + 2000000 * (y - 5);
+    if (y <= 20) return 15000000 + 2500000 * (y - 10);
+    return 40000000 + 3000000 * (y - 20);
+  }
+
+  function convDeduction(conv) {
+    if (conv <= 8000000) return conv;
+    if (conv <= 70000000) return 8000000 + (conv - 8000000) * 0.6;
+    if (conv <= 100000000) return 45200000 + (conv - 70000000) * 0.55;
+    if (conv <= 300000000) return 61700000 + (conv - 100000000) * 0.45;
+    return 151700000 + (conv - 300000000) * 0.35;
+  }
+
+  function convBandLabel(conv) {
+    if (conv <= 8000000) return '100% 구간';
+    if (conv <= 70000000) return '60% 구간';
+    if (conv <= 100000000) return '55% 구간';
+    if (conv <= 300000000) return '45% 구간';
+    return '35% 구간';
+  }
+
+  function bracketRateOf(base) {
+    for (var i = 0; i < BRACKETS.length; i++) {
+      if (base <= BRACKETS[i][0]) return BRACKETS[i][1];
+    }
+    return 0.45;
+  }
+
+  function severanceTax(pay, years) {
+    if (pay <= 0 || years <= 0) {
+      return { years: 0, yearDed: 0, conv: 0, convDed: 0, taxBase: 0, rate: 0, tax: 0, local: 0, total: 0 };
+    }
+    var yd = Math.min(yearDeduction(years), pay);
+    var conv = Math.max(0, (pay - yd) * 12 / years);
+    var cd = Math.min(convDeduction(conv), conv);
+    var base = Math.max(0, conv - cd);
+    var calc = base > 0 ? Math.max(0, incomeTax(base)) : 0;
+    var tax = base > 0 ? Math.floor(calc * years / 12) : 0;
+    var local = Math.floor(tax * 0.1);
+    return { years: years, yearDed: yd, conv: conv, convDed: cd, taxBase: base,
+      rate: base > 0 ? bracketRateOf(base) : 0, tax: tax, local: local, total: tax + local };
+  }
+
+  function calcSeverance() {
+    var mode = checked('v-mode');
+    var serviceDays = 0;
+    var start = null, end = null, period = null;
+    var valid = false;
+
+    if (mode === 'days') {
+      serviceDays = int($('#v-days'));
+      valid = serviceDays > 0;
+    } else {
+      start = parseYmd($('#v-start'));
+      end = parseYmd($('#v-end'));
+      if (start && end && end > start) {
+        serviceDays = Math.round((end - start) / DAY_MS);
+        period = threeMonthPeriod(end);
+        valid = true;
+      }
+    }
+
+    var payInput = num($('#v-pay'));
+    var unit = checked('v-payunit');
+    var pay3m = unit === 'total' ? payInput : payInput * 3;
+    var bonus = num($('#v-bonus'));
+    var leavePay = num($('#v-leave'));
+    var bonus3 = bonus * 3 / 12;
+    var leave3 = leavePay * 3 / 12;
+
+    var days3m = period ? period.days : 91;
+    var avgDaily = days3m > 0 ? (pay3m + bonus3 + leave3) / days3m : 0;
+    var yearsExact = serviceDays / 365;
+    var eligible = valid && serviceDays >= 365;
+    var taxYears = 0;
+    if (eligible) taxYears = mode === 'days' ? Math.ceil(serviceDays / 365 - 1e-9) : yearsCeil(start, end);
+    var sev = (eligible && payInput > 0) ? round0(avgDaily * 30 * yearsExact) : 0;
+    var t = severanceTax(sev, taxYears);
+    var active = eligible && payInput > 0 && sev > 0;
+    var empty = !active;
+
+    setText('#v-total', empty ? '—' : fmt(sev));
+    var box = $('.result-main[data-result="severance"]');
+    if (box) box.classList.toggle('is-empty', empty);
+
+    var warn = $('#v-warn');
+    if (warn) warn.hidden = !(valid && !eligible);
+
+    var tenure = $('#v-tenure');
+    if (tenure) {
+      if (!valid) {
+        tenure.textContent = mode === 'days' ? '재직일수를 입력하면 퇴직금이 계산됩니다.'
+          : '입사일과 퇴사일을 넣으면 재직일수와 최근 3개월 일수를 계산합니다.';
+      } else if (mode === 'days') {
+        tenure.textContent = '재직 ' + fmt(serviceDays) + '일 · 근속연수 ' + taxYears + '년 · 최근 3개월 총일수는 기본 91일로 계산합니다.';
+      } else {
+        tenure.textContent = '재직 ' + fmt(serviceDays) + '일 · 근속연수 ' + taxYears + '년 · 최근 3개월 ' +
+          ymdLabel(period.start) + ' ~ ' + ymdLabel(period.end) + ' (' + period.days + '일)';
+      }
+    }
+
+    var yearsText = String(Math.round(yearsExact * 100) / 100);
+    var sub;
+    if (!valid) sub = mode === 'days' ? '재직일수를 입력하면 계산됩니다.' : '입사일과 퇴사일을 확인해 주세요.';
+    else if (!eligible) sub = '재직 ' + fmt(serviceDays) + '일 — 1년(365일) 미만은 법정 퇴직금이 없습니다.';
+    else if (payInput <= 0) sub = '월급(또는 3개월 급여 합계)을 입력하면 계산됩니다.';
+    else sub = '1일 평균임금 ' + fmt(avgDaily) + '원 × 30일 × ' + yearsText + '년';
+    setText('#v-sub', sub);
+
+    setText('#v-net', empty ? '—' : won(sev - t.total));
+    setText('#v-net-sub', empty ? '퇴직소득세 계산 전'
+      : (t.total > 0 ? '퇴직소득세·지방소득세 ' + fmt(t.total) + '원' : '퇴직소득세 0원'));
+    setText('#v-irp', empty ? '—' : won(sev));
+    setText('#v-irp-sub', empty ? 'IRP로 옮기면 과세 이연' : '당장 내는 세금 0원 · 연금 수령 시 30~40% 감면');
+
+    setText('#v-row-payr', unit === 'total' ? '3개월' : '월급×3');
+    setRow('#v-row-pay3', pay3m);
+    setRow('#v-row-bonus', bonus3);
+    setRow('#v-row-leave', leave3);
+    setText('#v-row-days3', '÷ ' + days3m + '일');
+
+    if (empty) {
+      ['#v-row-avg', '#v-row-service', '#v-row-years', '#v-row-total', '#v-row-yrded', '#v-row-conv',
+        '#v-row-convded', '#v-row-taxbase', '#v-row-tax', '#v-row-local', '#v-row-net'].forEach(function (s) { setText(s, '—'); });
+      setText('#v-row-totalr', '—');
+      setText('#v-row-yrdedr', '근속연수');
+      setText('#v-row-convdedr', '구간');
+      setText('#v-row-taxrate', '세율');
+    } else {
+      setRow('#v-row-avg', avgDaily);
+      setText('#v-row-service', fmt(serviceDays) + '일');
+      setText('#v-row-years', taxYears + '년');
+      setRow('#v-row-total', sev);
+      setText('#v-row-totalr', '× 30 × ' + yearsText);
+      setRow('#v-row-yrded', -t.yearDed);
+      setText('#v-row-yrdedr', taxYears + '년');
+      setRow('#v-row-conv', t.conv);
+      setRow('#v-row-convded', -t.convDed);
+      setText('#v-row-convdedr', convBandLabel(t.conv));
+      setRow('#v-row-taxbase', t.taxBase);
+      setRow('#v-row-tax', -t.tax);
+      setText('#v-row-taxrate', t.rate > 0 ? Math.round(t.rate * 100) + '%' : '0%');
+      setRow('#v-row-local', -t.local);
+      setRow('#v-row-net', sev - t.total);
+    }
+
+    var msg;
+    if (!valid) {
+      msg = '입사일과 퇴사일(또는 재직일수)을 확인하면 세전 퇴직금과 퇴직소득세가 계산됩니다.';
+    } else if (!eligible) {
+      msg = '재직 기간이 1년(365일) 미만이면 법정 퇴직금이 발생하지 않습니다. 근로자퇴직급여 보장법은 1년 이상 계속근로하고 주 15시간 이상 일한 근로자에게 퇴직금을 지급하도록 정하고 있습니다.';
+    } else if (empty) {
+      msg = '월급(또는 최근 3개월 급여 합계)을 입력하면 세전 퇴직금과 퇴직소득세가 계산됩니다.';
+    } else if (t.total <= 0) {
+      msg = '세전 퇴직금 <strong>' + fmt(sev) + '원</strong>은 근속연수공제·환산급여공제 안에 들어 퇴직소득세가 <strong>0원</strong>입니다. 일시금으로 받아도 IRP로 이체해도 실수령액이 같습니다.';
+    } else {
+      msg = '일시금으로 받으면 퇴직소득세·지방소득세 <strong>' + fmt(t.total) + '원</strong>을 뗀 <strong>' + fmt(sev - t.total) + '원</strong>이 실수령액입니다. IRP로 이체하면 당장 내는 세금은 <strong>0원</strong>이고, 55세 이후 연금으로 받을 때 퇴직소득세의 30~40%만 냅니다.';
+    }
+    var insight = $('#v-insight');
+    if (insight) insight.innerHTML = msg;
+
+    var roundedYears = Math.round(yearsExact);
+    bandRows('#v-band-rows', [1, 3, 5, 10].map(function (y) {
+      return {
+        a: '근속 ' + y + '년',
+        b: (valid && payInput > 0) ? fmt(avgDaily * 30 * y) + '원' : '—',
+        c: y + '년',
+        cur: eligible && payInput > 0 && roundedYears === y
       };
     }));
   }
@@ -722,12 +996,14 @@
   /* ---------- 실행 ---------- */
 
   var hasSalary = !!$('#s-pay');
+  var hasSeverance = !!$('#v-pay');
   var hasAnnual = !!$('#a-wage');
   var hasUnemployment = !!$('#u-pay');
   var hasLoan = !!$('#l-amount');
 
   function recalc() {
     if (hasSalary) calcSalary();
+    if (hasSeverance) calcSeverance();
     if (hasAnnual) calcAnnual();
     if (hasUnemployment) calcUnemployment();
     if (hasLoan) calcLoan();
@@ -738,7 +1014,7 @@
   $$('input[data-decimal]').forEach(attachDecimalFilter);
   $$('input[data-count]').forEach(attachCountFilter);
 
-  $$('input[data-money], input[data-percent], input[data-decimal], input[data-count], input[type="radio"], select').forEach(function (el) {
+  $$('input[data-money], input[data-percent], input[data-decimal], input[data-count], input[type="radio"], input[type="date"], select').forEach(function (el) {
     el.addEventListener('input', recalc);
     el.addEventListener('change', recalc);
   });
@@ -750,9 +1026,11 @@
   });
 
   syncUnitLabel();
+  syncVPayUnit();
+  syncVMode();
   syncTermUnit();
 
-  var TABS = ['salary', 'annual', 'unemployment', 'loan'];
+  var TABS = ['salary', 'severance', 'annual', 'unemployment', 'loan'];
 
   function tabFromHash() {
     var hash = (window.location.hash || '').replace('#', '');

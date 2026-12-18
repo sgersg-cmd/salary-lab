@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>월급연구소 — 연봉 실수령액·연차수당·실업급여·대출이자 계산기</title>
-<meta name="description" content="연봉 실수령액, 연차수당, 실업급여, 대출이자 계산기 4종. 2026년 4대보험 요율과 소득세를 반영해 월급에서 빠지는 돈, 남은 연차의 값, 실업급여 수령액, 대출 총이자를 계산합니다.">
+<title>월급연구소 — 연봉 실수령액·퇴직금·연차수당·실업급여·대출이자 계산기</title>
+<meta name="description" content="연봉 실수령액, 퇴직금, 연차수당, 실업급여, 대출이자 계산기 5종. 2026년 4대보험 요율과 소득세, 근로기준법·소득세법 기준을 반영해 월급에서 빠지는 돈, 퇴직금과 퇴직소득세, 남은 연차의 값, 실업급여 수령액, 대출 총이자를 계산합니다.">
 <meta name="theme-color" content="#0F172A">
 <link rel="canonical" href="https://sgersg-cmd.github.io/salary-lab/">
 <!-- 현재 GitHub Pages 주소 기준입니다. 도메인을 구입해 연결하면 canonical·og:url·og:image를 실제 도메인으로 바꿔 주세요. -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="월급연구소 — 연봉 실수령액·연차수당·실업급여·대출이자 계산기">
-<meta property="og:description" content="월급에서 빠지는 돈부터 대출로 나가는 이자까지, 4가지 계산기로 확인합니다.">
+<meta property="og:title" content="월급연구소 — 연봉 실수령액·퇴직금·연차수당·실업급여·대출이자 계산기">
+<meta property="og:description" content="월급에서 빠지는 돈부터 퇴직금·퇴직소득세와 대출로 나가는 이자까지, 5가지 계산기로 확인합니다.">
 <meta property="og:url" content="https://sgersg-cmd.github.io/salary-lab/">
 <meta property="og:site_name" content="월급연구소">
 <meta property="og:image" content="https://sgersg-cmd.github.io/salary-lab/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="월급연구소 — 연봉 실수령액·연차수당·실업급여·대출이자 계산기">
+<meta name="twitter:title" content="월급연구소 — 연봉 실수령액·퇴직금·연차수당·실업급여·대출이자 계산기">
 <meta name="twitter:image" content="https://sgersg-cmd.github.io/salary-lab/assets/og-image.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/Pretendard-Regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -38,7 +38,7 @@
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "All",
   "inLanguage": "ko",
-  "description": "연봉 실수령액, 연차수당, 실업급여, 대출이자를 2026년 요율로 계산하는 무료 계산기 4종.",
+  "description": "연봉 실수령액, 퇴직금, 연차수당, 실업급여, 대출이자를 2026년 기준으로 계산하는 무료 계산기 5종.",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
 }
 </script>
@@ -54,11 +54,12 @@
       <span class="en">Salary<br>Research Lab</span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
-      <a href="#salary" class="on" data-goto-tab="salary">연봉 실수령</a>
-      <a href="#annual" data-goto-tab="annual">연차수당</a>
-      <a href="#unemployment" data-goto-tab="unemployment">실업급여</a>
-      <a href="#loan" data-goto-tab="loan">대출이자</a>
-      <a href="guides/index.html">정보 글</a>
+      <a href="#salary" class="on" data-goto-tab="salary"><span class="lg">연봉 실수령</span><span class="sm">연봉</span></a>
+      <a href="#severance" data-goto-tab="severance"><span class="lg">퇴직금</span><span class="sm">퇴직금</span></a>
+      <a href="#annual" data-goto-tab="annual"><span class="lg">연차수당</span><span class="sm">연차</span></a>
+      <a href="#unemployment" data-goto-tab="unemployment"><span class="lg">실업급여</span><span class="sm">실업급여</span></a>
+      <a href="#loan" data-goto-tab="loan"><span class="lg">대출이자</span><span class="sm">대출</span></a>
+      <a href="guides/index.html"><span class="lg">정보 글</span><span class="sm">정보 글</span></a>
     </nav>
     <nav class="util" aria-label="사이트 안내">
       <a href="about.html">소개</a>
@@ -82,6 +83,7 @@
 
         <div class="tabs" role="tablist" aria-label="계산기 종류">
           <button class="tab" role="tab" id="tab-salary" aria-controls="panel-salary" aria-selected="true" data-tab="salary">연봉 실수령</button>
+          <button class="tab" role="tab" id="tab-severance" aria-controls="panel-severance" aria-selected="false" data-tab="severance" tabindex="-1">퇴직금</button>
           <button class="tab" role="tab" id="tab-annual" aria-controls="panel-annual" aria-selected="false" data-tab="annual" tabindex="-1">연차수당</button>
           <button class="tab" role="tab" id="tab-unemployment" aria-controls="panel-unemployment" aria-selected="false" data-tab="unemployment" tabindex="-1">실업급여</button>
           <button class="tab" role="tab" id="tab-loan" aria-controls="panel-loan" aria-selected="false" data-tab="loan" tabindex="-1">대출이자</button>
@@ -219,7 +221,158 @@
             </aside>
           </div>
 
-          <!-- ===== 02. 연차수당 ===== -->
+          <!-- ===== 02. 퇴직금 ===== -->
+          <div class="tab-panel" id="panel-severance" role="tabpanel" aria-labelledby="tab-severance" hidden>
+            <form class="form" autocomplete="off" onsubmit="return false">
+              <div class="sec">
+                <h2>내 근무 기간 넣기</h2>
+                <p>입사일 ~ 퇴사일</p>
+              </div>
+
+              <div class="fields">
+                <div class="field">
+                  <div class="field-label">
+                    <label id="v-mode-label">근무 기간</label>
+                    <div class="segmented inline" role="radiogroup" aria-labelledby="v-mode-label">
+                      <label><input type="radio" name="v-mode" value="date" checked><span>날짜</span></label>
+                      <label><input type="radio" name="v-mode" value="days"><span>근속일수</span></label>
+                    </div>
+                  </div>
+                  <div class="f2" id="v-date-fields">
+                    <div class="field">
+                      <div class="field-label"><label for="v-start">입사일</label></div>
+                      <div class="box date">
+                        <input id="v-start" type="date" value="2022-01-01" min="1970-01-01" max="2099-12-31">
+                      </div>
+                    </div>
+                    <div class="field">
+                      <div class="field-label"><label for="v-end">퇴사일</label><span class="field-hint">마지막 근무일</span></div>
+                      <div class="box date">
+                        <input id="v-end" type="date" value="2026-12-31" min="1970-01-01" max="2099-12-31">
+                      </div>
+                    </div>
+                  </div>
+                  <div id="v-days-fields" hidden>
+                    <div class="field">
+                      <div class="field-label"><label for="v-days">재직일수</label><span class="field-hint">입사일부터 퇴사일까지</span></div>
+                      <div class="box">
+                        <input id="v-days" class="sm" type="text" inputmode="numeric" value="1825" data-count>
+                        <span class="u">일</span>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="foot" id="v-tenure">재직 1,825일 · 근속연수 5년 · 최근 3개월 9. 30. ~ 12. 30. (92일)</p>
+                </div>
+
+                <div class="field">
+                  <div class="field-label">
+                    <label for="v-pay" id="v-pay-label">월급 (세전)</label>
+                    <div class="segmented inline" role="radiogroup" aria-label="급여 입력 단위">
+                      <label><input type="radio" name="v-payunit" value="month" checked><span>월급</span></label>
+                      <label><input type="radio" name="v-payunit" value="total"><span>3개월 합계</span></label>
+                    </div>
+                  </div>
+                  <div class="box">
+                    <input id="v-pay" type="text" inputmode="numeric" value="4,000,000" data-money aria-label="월급">
+                    <span class="u" id="v-pay-unit">원 / 월</span>
+                  </div>
+                  <p class="foot">세전 금액으로 넣으세요. '3개월 합계'를 고르면 최근 3개월에 받은 급여 총액을 바로 넣을 수 있습니다.</p>
+                </div>
+
+                <div class="f2">
+                  <div class="field">
+                    <div class="field-label"><label for="v-bonus">연간 상여금</label><span class="field-hint">선택 · 3/12 반영</span></div>
+                    <div class="box">
+                      <input id="v-bonus" class="sm" type="text" inputmode="numeric" value="" placeholder="0" data-money>
+                      <span class="u">원</span>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <div class="field-label"><label for="v-leave">미사용 연차수당</label><span class="field-hint">선택 · 3/12 반영</span></div>
+                    <div class="box">
+                      <input id="v-leave" class="sm" type="text" inputmode="numeric" value="" placeholder="0" data-money>
+                      <span class="u">원</span>
+                    </div>
+                  </div>
+                </div>
+                <p class="foot">최근 3개월 안에 받은 상여금·연차수당은 그 금액을, 아니면 1년치를 12로 나눈 3개월치(3/12)를 평균임금에 더합니다. 1년(365일) 미만 근속이면 법정 퇴직금이 발생하지 않습니다.</p>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="sec">
+                <h2>평균임금에 들어가는 돈</h2>
+                <p>퇴사일 전 3개월</p>
+              </div>
+
+              <div class="memo">
+                <ul class="memo-list">
+                  <li>1일 평균임금 = (최근 3개월 급여 + 상여금 × 3/12 + 연차수당 × 3/12) ÷ 최근 3개월 총일수</li>
+                  <li>세전 퇴직금 = 1일 평균임금 × 30일 × (재직일수 ÷ 365)</li>
+                  <li>평균임금이 통상임금보다 적으면 통상임금을 기준으로 계산합니다(근로기준법 제2조 제2항).</li>
+                </ul>
+              </div>
+
+              <div class="band">
+                <div class="band-h"><span>근속연수별</span><span>세전 퇴직금</span><span>근속</span></div>
+                <div class="band-rows" id="v-band-rows"></div>
+              </div>
+
+              <div class="form-foot">
+                <button type="button" class="reset" data-reset="severance">입력값 초기화</button>
+                <a class="jump" href="#guide-severance">계산식 자세히</a>
+              </div>
+            </form>
+
+            <aside class="res" aria-label="퇴직금 계산 결과">
+              <div class="res-top">
+                <span class="lb">예상 퇴직금 (세전)</span>
+                <span class="cap">2026년 기준 · 1년 이상 근속</span>
+              </div>
+              <p class="result-main" data-result="severance" aria-live="polite"><span id="v-total">19,565,217</span><span class="w">원</span></p>
+              <p class="res-sub" id="v-sub">1일 평균임금 130,435원 × 30일 × 5년</p>
+              <p class="res-warn" id="v-warn" hidden>근속 1년(365일) 미만이면 법정 퇴직금이 발생하지 않습니다.</p>
+
+              <div class="irp">
+                <div class="irp-card">
+                  <div class="k">일시금으로 받으면<span>세금 뗀 실수령</span></div>
+                  <div class="v" id="v-net">19,268,696원</div>
+                  <div class="s" id="v-net-sub">퇴직소득세·지방소득세 296,521원</div>
+                </div>
+                <div class="irp-card on">
+                  <div class="k">IRP로 이체하면<span>당장 내는 세금 0원</span></div>
+                  <div class="v" id="v-irp">19,565,217원</div>
+                  <div class="s" id="v-irp-sub">당장 내는 세금 0원 · 연금 수령 시 30~40% 감면</div>
+                </div>
+              </div>
+
+              <div class="tbl">
+                <div class="tr th"><span class="k">퇴직금 계산</span><span class="r">계산</span><span class="v">금액</span></div>
+                <div class="tr"><span class="k">최근 3개월 급여</span><span class="r" id="v-row-payr">월급×3</span><span class="v" id="v-row-pay3">12,000,000원</span></div>
+                <div class="tr"><span class="k">상여금 3/12</span><span class="r">연간÷4</span><span class="v" id="v-row-bonus">0원</span></div>
+                <div class="tr"><span class="k">연차수당 3/12</span><span class="r">연간÷4</span><span class="v" id="v-row-leave">0원</span></div>
+                <div class="tr"><span class="k">1일 평균임금</span><span class="r" id="v-row-days3">÷ 92일</span><span class="v" id="v-row-avg">130,435원</span></div>
+                <div class="tr"><span class="k">재직일수</span><span class="r" id="v-row-years">5년</span><span class="v" id="v-row-service">1,825일</span></div>
+                <div class="tr sum"><span class="k">세전 퇴직금</span><span class="r" id="v-row-totalr">× 30 × 5</span><span class="v" id="v-row-total">19,565,217원</span></div>
+              </div>
+
+              <div class="tbl">
+                <div class="tr th"><span class="k">퇴직소득세</span><span class="r" id="v-row-yrdedr">5년</span><span class="v">금액</span></div>
+                <div class="tr"><span class="k">근속연수공제</span><span class="r">공제</span><span class="v" id="v-row-yrded">−5,000,000원</span></div>
+                <div class="tr"><span class="k">환산급여</span><span class="r">×12÷5</span><span class="v" id="v-row-conv">34,956,521원</span></div>
+                <div class="tr"><span class="k">환산급여공제</span><span class="r" id="v-row-convdedr">60% 구간</span><span class="v" id="v-row-convded">−24,173,912원</span></div>
+                <div class="tr"><span class="k">과세표준</span><span class="r">환산</span><span class="v" id="v-row-taxbase">10,782,608원</span></div>
+                <div class="tr"><span class="k">퇴직소득세</span><span class="r" id="v-row-taxrate">6%</span><span class="v" id="v-row-tax">−269,565원</span></div>
+                <div class="tr"><span class="k">지방소득세</span><span class="r">10%</span><span class="v" id="v-row-local">−26,956원</span></div>
+                <div class="tr sum"><span class="k">일시금 실수령액</span><span class="r">세전−세금</span><span class="v" id="v-row-net">19,268,696원</span></div>
+              </div>
+
+              <div class="insight" id="v-insight">일시금으로 받으면 퇴직소득세·지방소득세 <strong>296,521원</strong>을 뗀 <strong>19,268,696원</strong>이 실수령액입니다. IRP로 이체하면 당장 내는 세금은 <strong>0원</strong>이고, 55세 이후 연금으로 받을 때 퇴직소득세의 30~40%만 냅니다.</div>
+              <p class="note">2026년 현행 소득세법 기준의 예상 금액입니다. 퇴직금은 퇴직일부터 14일 이내에 지급해야 하고, 실제 세액은 회사 원천징수와 국세청 계산에 따라 달라질 수 있습니다. 평균임금이 통상임금보다 적으면 통상임금으로 계산합니다. <a href="#guide-severance">계산 근거 보기</a></p>
+            </aside>
+          </div>
+
+          <!-- ===== 03. 연차수당 ===== -->
           <div class="tab-panel" id="panel-annual" role="tabpanel" aria-labelledby="tab-annual" hidden>
             <form class="form" autocomplete="off" onsubmit="return false">
               <div class="sec">
@@ -350,7 +503,7 @@
             </aside>
           </div>
 
-          <!-- ===== 03. 실업급여 ===== -->
+          <!-- ===== 04. 실업급여 ===== -->
           <div class="tab-panel" id="panel-unemployment" role="tabpanel" aria-labelledby="tab-unemployment" hidden>
             <form class="form" autocomplete="off" onsubmit="return false">
               <div class="sec">
@@ -464,7 +617,7 @@
             </aside>
           </div>
 
-          <!-- ===== 04. 대출이자 ===== -->
+          <!-- ===== 05. 대출이자 ===== -->
           <div class="tab-panel" id="panel-loan" role="tabpanel" aria-labelledby="tab-loan" hidden>
             <form class="form" autocomplete="off" onsubmit="return false">
               <div class="sec">
@@ -600,7 +753,7 @@
     </section>
 
     <div class="strip">
-      <p class="p"><b>계산 기준</b> 2026년 12월 요율·세율 · 4대보험·소득세 반영 · 국세청 근로소득 간이세액표 구조</p>
+      <p class="p"><b>계산 기준</b> 2026년 12월 요율·세율 · 4대보험·소득세·퇴직소득세 반영 · 국세청 근로소득 간이세액표 구조</p>
       <div class="links">
         <a href="#basis">계산식 자세히</a>
         <a href="about.html">입력값은 서버로 전송되지 않습니다</a>
@@ -611,7 +764,7 @@
     <section class="more-guides" aria-label="정보 글">
       <a href="guides/index.html">
         <span class="mg-t">정보 글</span>
-        <span class="mg-d">연말정산·월세 세액공제처럼 월급과 얽힌 제도를 정리했습니다</span>
+        <span class="mg-d">퇴직금·퇴직소득세·IRP·월세 세액공제처럼 월급과 얽힌 제도를 정리했습니다</span>
         <span class="mg-go">정보 글 보러 가기 →</span>
       </a>
     </section>
@@ -621,7 +774,7 @@
       <details class="basis-details" id="basis">
         <summary>
           <span class="bd-t">계산 기준 자세히 보기</span>
-          <span class="bd-s">4대보험 요율·소득세·통상임금·구직급여·대출 상환 공식과 예시</span>
+          <span class="bd-s">4대보험 요율·소득세·퇴직금·통상임금·구직급여·대출 상환 공식과 예시</span>
           <span class="bd-ic" aria-hidden="true"></span>
         </summary>
         <div class="basis-body">
@@ -635,6 +788,8 @@
                 <div><dt>장기요양</dt><dd>건보 × 13.14%</dd></div>
                 <div><dt>비과세 식대</dt><dd>월 20만 원</dd></div>
                 <div><dt>소득세</dt><dd>6 ~ 45%</dd></div>
+                <div><dt>퇴직금</dt><dd>평균임금 × 30일 × 근속</dd></div>
+                <div><dt>퇴직소득세</dt><dd>6 ~ 45%</dd></div>
               </dl>
             </aside>
           </section>
@@ -642,6 +797,7 @@
           <p class="guides-lede">위 계산기가 어떤 공식과 요율로 결과를 내는지 항목별로 정리했습니다. 2026년 12월 기준입니다.</p>
           <nav class="toc" aria-label="계산 기준 목차">
             <a href="#guide-salary">연봉 실수령액</a>
+            <a href="#guide-severance">퇴직금</a>
             <a href="#guide-annual">연차수당</a>
             <a href="#guide-unemployment">실업급여</a>
             <a href="#guide-loan">대출이자</a>
@@ -754,8 +910,120 @@
         </div>
       </article>
 
+      <article class="guide" id="guide-severance">
+        <h2>2. 퇴직금 — 평균임금 한 달치가 1년마다 쌓입니다</h2>
+        <p>퇴직금은 <strong>1일 평균임금 × 30일 × (재직일수 ÷ 365)</strong>로 계산합니다. 1년 일하면 한 달치 평균임금(30일분)을 받는다는 뜻입니다. 여기서 두 가지가 걸립니다. 평균임금에 무엇이 들어가는지, 그리고 3개월을 며칠로 나누는지입니다.</p>
+        <p>먼저 말을 맞추면, <strong>평균임금</strong>은 퇴직일 전 3개월 동안 받은 임금 총액을 그 3개월의 총일수로 나눈 하루치 임금이고, <strong>통상임금</strong>은 매달 조건 없이 고정으로 받는 임금을 일 단위로 환산한 금액입니다. 법은 평균임금이 통상임금보다 적으면 통상임금을 평균임금으로 보도록 정하고 있습니다(근로기준법 제2조 제2항).</p>
+
+        <h3>계산식</h3>
+        <div class="formula">
+          1일 평균임금 = (최근 3개월 급여 + 연간 상여금 × 3/12 + 미사용 연차수당 × 3/12) ÷ 최근 3개월 총일수(90~92일)<br>
+          세전 퇴직금 = 1일 평균임금 × 30일 × (재직일수 ÷ 365)<br>
+          퇴직소득세 = 환산산출세액 × 근속연수 ÷ 12  <span class="muted">(+ 지방소득세 10%)</span>
+        </div>
+
+        <h3>평균임금 — 3개월을 며칠로 나누나</h3>
+        <p>산정기간은 퇴직일 전날부터 거슬러 올라가 3개월입니다. 퇴사일이 12월 31일이면 9월 30일부터 12월 30일까지 92일이고, 3월 1일이면 전년 12월 1일부터 2월 28일까지 90일입니다. 이 계산기는 입사일·퇴사일을 넣으면 실제 직전 3개월 일수를 그대로 쓰고, 근속일수로만 넣으면 91일을 기본값으로 씁니다.</p>
+        <ul>
+          <li><strong>들어갑니다.</strong> 기본급, 각종 수당, 최근 3개월에 받은 상여금, 그리고 미사용 연차수당. 1년치 상여금·연차수당은 12로 나눠 3개월치(3/12)를 더합니다.</li>
+          <li><strong>빠집니다.</strong> 실제 사용한 만큼 돌려받는 출장비·실비 정산금, 회사가 따로 부담한 복리후생비, 휴업·육아휴직 기간처럼 법령상 빼는 기간의 임금.</li>
+          <li><strong>통상임금 비교.</strong> 1일 평균임금이 1일 통상임금(월 통상임금 ÷ 209시간 × 8시간)보다 적으면 통상임금을 기준으로 합니다. 최근 3개월에 휴직·근로시간 단축 등으로 임금이 평소보다 적었다면 이 경우가 생깁니다.</li>
+        </ul>
+
+        <h3>2026년 기준값</h3>
+        <div class="table-wrap">
+          <table>
+            <caption>2026년 12월 기준입니다. 근로자퇴직급여 보장법 제4조·제8조, 소득세법 제48조·제55조, 같은 법 시행령 제159조를 따랐습니다.</caption>
+            <thead>
+              <tr><th scope="col">항목</th><th scope="col">기준</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>퇴직금 발생 조건</td><td>계속근로기간 1년 이상 + 4주 평균 1주 소정근로시간 15시간 이상 (근로자퇴직급여 보장법 제4조)</td></tr>
+              <tr><td>퇴직금</td><td>1일 평균임금 × 30일 × (재직일수 ÷ 365) — 1년 이상(제8조)</td></tr>
+              <tr><td>1일 평균임금</td><td>(최근 3개월 임금총액 + 상여금 3/12 + 연차수당 3/12) ÷ 최근 3개월 총일수</td></tr>
+              <tr><td>통상임금과 비교</td><td>평균임금 &lt; 통상임금이면 통상임금을 평균임금으로 (근로기준법 제2조 제2항)</td></tr>
+              <tr><td>근속연수</td><td>1년 미만의 기간이 있으면 1년으로 올림</td></tr>
+              <tr><td>퇴직소득세</td><td>근속연수공제 → 환산급여 → 환산급여공제 → 기본세율 6~45% → × 근속연수 ÷ 12, 지방소득세 10%</td></tr>
+              <tr><td>IRP 이체</td><td>연금계좌로 이전하면 연금 외 수령 전까지 과세이연 — 당장 내는 퇴직소득세 0원</td></tr>
+              <tr><td>지급 기한</td><td>퇴직일부터 14일 이내, 늦으면 연 20% 지연이자 (근로자퇴직급여 보장법 제9조·제10조)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>예시: 2022-01-01 입사, 2026-12-31 퇴사, 월급 400만 원(상여·연차수당 없음)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">항목</th><th scope="col" class="num">금액</th><th scope="col">계산</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>최근 3개월 급여</td><td class="num">12,000,000원</td><td>4,000,000 × 3</td></tr>
+              <tr><td>1일 평균임금</td><td class="num">130,435원</td><td>12,000,000 ÷ 92일</td></tr>
+              <tr><td>재직일수</td><td class="num">1,825일</td><td>5.0년</td></tr>
+              <tr><td><strong>세전 퇴직금</strong></td><td class="num"><strong>19,565,217원</strong></td><td>130,435 × 30 × 5.0</td></tr>
+              <tr><td>근속연수공제</td><td class="num">5,000,000원</td><td>100만 원 × 5년</td></tr>
+              <tr><td>환산급여</td><td class="num">34,956,521원</td><td>(19,565,217 − 5,000,000) × 12 ÷ 5</td></tr>
+              <tr><td>환산급여공제</td><td class="num">24,173,912원</td><td>800만 + (환산급여 − 800만) × 60%</td></tr>
+              <tr><td>과세표준</td><td class="num">10,782,608원</td><td>34,956,521 − 24,173,912</td></tr>
+              <tr><td>퇴직소득세</td><td class="num">269,565원</td><td>10,782,608 × 6% × 5 ÷ 12</td></tr>
+              <tr><td>지방소득세</td><td class="num">26,956원</td><td>퇴직소득세 × 10%</td></tr>
+              <tr><td><strong>일시금 실수령액</strong></td><td class="num"><strong>19,268,696원</strong></td><td>19,565,217 − 296,521</td></tr>
+              <tr><td>IRP 이체 시</td><td class="num"><strong>19,565,217원</strong></td><td>당장 내는 세금 0원(과세이연)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>같은 조건에서 연간 상여금 400만 원과 미사용 연차수당 120만 원을 더하면 1일 평균임금은 144,565원, 세전 퇴직금은 21,684,783원으로 올라갑니다. 3개월치(3/12)로 바꿔 더하기 때문입니다. 자세한 절세 방법과 주의사항은 <a href="guides/severance-pay-2026.html">2026년 퇴직금 계산 방법·퇴직소득세·IRP 절세 총정리</a>에 정리했습니다.</p>
+
+        <h3>많이 틀리는 계산 네 가지</h3>
+        <ol>
+          <li><strong>최근 3개월 월급만 넣는 것.</strong> 상여금과 미사용 연차수당도 평균임금에 들어갑니다. 1년치를 12로 나눠 3개월치를 더하세요.</li>
+          <li><strong>3개월을 90일로 고정하는 것.</strong> 실제 기간은 90~92일로 달라집니다. 하루 차이로 평균임금이 1% 안팎 달라집니다.</li>
+          <li><strong>1년 미만인데 퇴직금을 기대하는 것.</strong> 계속근로기간이 1년(365일) 미만이거나 주 15시간 미만으로 일했다면 법정 퇴직금이 발생하지 않습니다.</li>
+          <li><strong>퇴직소득세를 소득세율로 바로 곱하는 것.</strong> 근속연수공제와 환산급여공제를 먼저 빼고, 환산급여에 세율을 매긴 뒤 다시 근속연수만큼 되돌립니다. 5년 근속·2,000만 원대 퇴직금이면 세율 6% 구간에 들어갑니다.</li>
+        </ol>
+
+        <div class="faq">
+          <h4>자주 묻는 질문</h4>
+          <details>
+            <summary>1년 미만으로 퇴사하면 퇴직금이 정말 없나요?</summary>
+            <p>네. 근로자퇴직급여 보장법 제4조는 계속근로기간이 1년 미만인 근로자와 4주 평균 1주 소정근로시간이 15시간 미만인 근로자를 퇴직급여 대상에서 빼고 있습니다. 364일인지 365일인지는 달력으로 셉니다. 회사가 취업규칙이나 근로계약으로 더 주기로 정했다면 그 약정을 따릅니다.</p>
+          </details>
+          <details>
+            <summary>상여금과 연차수당은 어떻게 넣나요?</summary>
+            <p>최근 3개월 안에 받은 상여금은 받은 달의 임금에 넣고, 그 밖에는 1년간 받은 상여금을 12로 나눠 3개월치(3/12)를 더합니다. 미사용 연차수당도 1년치를 12로 나눠 3개월치를 반영합니다. 이 계산기는 입력한 연간 상여금·연차수당에 3/12를 곱해 더합니다.</p>
+          </details>
+          <details>
+            <summary>평균임금과 통상임금 중 뭘로 계산하나요?</summary>
+            <p>둘 중 큰 쪽입니다. 법은 평균임금이 통상임금보다 적으면 통상임금을 평균임금으로 보도록 정하고 있습니다(근로기준법 제2조 제2항). 1일 통상임금은 월 통상임금을 209시간으로 나눠 시간급을 구한 뒤 1일 소정근로시간(보통 8시간)을 곱합니다. 통상임금은 연차수당 계산기에 따로 넣어 확인할 수 있습니다.</p>
+          </details>
+          <details>
+            <summary>퇴직금을 IRP로 받으면 세금이 없어지나요?</summary>
+            <p>없어지는 것이 아니라 미뤄집니다(과세이연). 퇴직금을 IRP 계좌로 옮기면 당장 원천징수하지 않고, 55세 이후 연금으로 나눠 받을 때 퇴직소득세의 70%(1~10년차)·60%(11~20년차)만 냅니다. 2026년 수령분부터 21년차 이후는 50%만 냅니다. IRP에서 연금 외 사유로 한꺼번에 찾으면 미뤄 둔 퇴직소득세를 전액 냅니다.</p>
+          </details>
+          <details>
+            <summary>퇴직금을 늦게 받으면 어떻게 되나요?</summary>
+            <p>사용자는 퇴직일부터 14일 이내에 퇴직금을 지급해야 합니다. 특별한 사정이 있으면 당사자 합의로 기일을 늦출 수 있고, 합의 없이 늦어지면 그다음 날부터 연 20%의 지연이자가 붙습니다. 받지 못하면 고용노동부에 진정할 수 있습니다.</p>
+          </details>
+          <details>
+            <summary>중간정산을 받았으면 어떻게 계산하나요?</summary>
+            <p>중간정산을 받으면 그 시점까지의 퇴직금은 정산으로 끝나고, 계속근로기간은 정산 시점부터 새로 계산합니다. 중간정산은 무주택자 주택 구입, 배우자·본인·부양가족의 6개월 이상 요양, 임금피크제 등 법령에 정한 사유가 있고 근로자가 요청할 때만 할 수 있습니다. 이 계산기의 근속일수에는 정산 이후 기간만 넣으세요.</p>
+          </details>
+        </div>
+
+        <div class="assume">
+          <h4>이 계산기가 가정하는 것</h4>
+          <ul>
+            <li>2026년 현행 근로기준법·근로자퇴직급여 보장법·소득세법 기준입니다.</li>
+            <li>최근 3개월 급여에 상여금·연차수당의 3/12를 더해 평균임금을 냅니다.</li>
+            <li>재직일수는 퇴사일에서 입사일을 뺀 일수이고, 365일 미만이면 법정 퇴직금을 0원으로 봅니다.</li>
+            <li>근속연수는 1년 미만의 기간을 1년으로 올려 세고, 통상임금과의 비교·중간정산·2013년 이전 근무분은 반영하지 않았습니다.</li>
+            <li>퇴직소득세는 지방소득세 10%를 포함한 예상 금액이며, 실제 세액은 회사 원천징수와 국세청 계산에 따라 달라집니다.</li>
+          </ul>
+        </div>
+      </article>
+
       <article class="guide" id="guide-annual">
-        <h2>2. 연차수당 — 남은 하루의 값은 통상임금으로 정해집니다</h2>
+        <h2>3. 연차수당 — 남은 하루의 값은 통상임금으로 정해집니다</h2>
         <p>연차를 다 쓰지 못하고 남기면 회사는 그만큼 돈으로 지급해야 합니다. 금액은 <strong>1일 통상임금 × 남은 일수</strong>입니다. 여기서 두 가지가 걸립니다. 통상임금에 무엇이 들어가는지, 그리고 왜 209시간으로 나누는지입니다.</p>
 
         <h3>계산식</h3>
@@ -834,7 +1102,7 @@
       </article>
 
       <article class="guide" id="guide-unemployment">
-        <h2>3. 실업급여 — 월급의 60%가 아니라 하루의 60%입니다</h2>
+        <h2>4. 실업급여 — 월급의 60%가 아니라 하루의 60%입니다</h2>
         <p>실업급여(구직급여)는 퇴직 전 월급의 60%가 아니라 <strong>1일 평균임금의 60%</strong>입니다. 여기에 상한과 하한이 붙습니다. 2026년에는 하한이 66,048원, 상한이 68,100원이라, 대부분의 근로자가 하루 6만 6천~6만 8천 원 구간에서 받습니다. 월급이 300만 원대든 400만 원대든 하루 금액 차이가 2,052원뿐입니다.</p>
 
         <h3>계산식</h3>
@@ -936,7 +1204,7 @@
       </article>
 
       <article class="guide" id="guide-loan">
-        <h2>4. 대출이자 — 상환방식 하나로 총이자가 4,400만 원 달라집니다</h2>
+        <h2>5. 대출이자 — 상환방식 하나로 총이자가 4,400만 원 달라집니다</h2>
         <p>3억 원을 4.5%로 30년간 빌린다고 할 때, 원리금균등으로 갚으면 총이자가 2억 4,722만 원, 원금균등은 2억 306만 원, 만기일시는 4억 500만 원입니다. 같은 금액, 같은 금리, 같은 기간인데 갚는 방식만 다릅니다. 첫 달 납입액은 반대로 원금균등이 가장 많습니다.</p>
 
         <h3>계산식</h3>
@@ -1023,7 +1291,7 @@
           <span class="mk" aria-hidden="true"><i></i><i></i><i></i></span>
           월급연구소
         </div>
-        <p>월급·연차·실업급여·대출을 같은 기준으로 계산하는 무료 도구입니다. 회원가입 없이, 입력값을 저장하지 않고 계산합니다.</p>
+        <p>월급·퇴직금·연차·실업급여·대출을 같은 기준으로 계산하는 무료 도구입니다. 회원가입 없이, 입력값을 저장하지 않고 계산합니다.</p>
       </div>
       <nav class="footer-links" aria-label="사이트 안내">
         <a href="index.html">계산기</a>
