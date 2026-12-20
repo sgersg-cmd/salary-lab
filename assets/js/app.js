@@ -7,7 +7,8 @@
   };
 
   /* ---------- 2026년 기준값 ----------
-     요율·금액은 해마다 바뀝니다. 고칠 때는 index.html 가이드의 표와 기준 시점도 함께 고치세요. */
+     요율·금액은 해마다 바뀝니다. 고칠 때는 index.html 가이드의 표와 기준 시점도 함께 고치세요.
+     아래 보험료율을 바꾸면 salaryFigures()의 floor10Ratio() 분자·분모도 같은 값으로 고치세요. */
   var RATE = {
     pension: 0.0475,          // 국민연금 근로자 부담 (총 9.5%)
     pensionMin: 410000,       // 기준소득월액 하한 (2026.7~2027.6)
@@ -17,7 +18,8 @@
     employ: 0.009,            // 고용보험(실업급여) 근로자 부담
     mealExempt: 200000,       // 비과세 식대 월 한도
     basicDeduction: 1500000,  // 기본공제 1명
-    standardCredit: 130000,   // 표준세액공제
+    earnedDeductionMax: 20000000, // 근로소득공제 한도 (소득세법 제47조)
+    standardCredit: 130000,   // 표준세액공제 (산출세액에서 차감하는 세액공제)
     unempMax: 68100,          // 2026.1.1 이후 이직자 1일 상한
     unempMin: 66048,          // 최저임금 10,320원 x 8시간 x 80%
     unempBaseMax: 113500,     // 기초일액 상한
@@ -106,7 +108,14 @@
   }
 
   function floor10(x) {
-    return Math.floor(x / 10) * 10;
+    // 10원 미만 절사. 1e-9는 3,500,000 × 0.009 = 31499.999… 같은 부동소수점 오차만 흡수한다.
+    return Math.floor(x / 10 + 1e-9) * 10;
+  }
+
+  function floor10Ratio(base, num, den) {
+    // 요율을 정수 분수(num/den)로 곱한 뒤 10원 미만 절사 — 부동소수점 절사 오차 제거
+    // (예: 3,500,000 × 0.9% = 31,500원, 3,500,000 × 4.75% = 166,250원)
+    return Math.floor(base * num / (den * 10) + 1e-9) * 10;
   }
 
   function round0(x) {
@@ -394,12 +403,15 @@
 
   /* ---------- 소득세 (연말정산 구조 근사) ---------- */
 
+  // 소득세법 제47조 현행 근로소득공제 (한도 2,000만 원)
   function earnedDeduction(gross) {
-    if (gross <= 5000000) return gross * 0.7;
-    if (gross <= 15000000) return 3500000 + (gross - 5000000) * 0.4;
-    if (gross <= 45000000) return 7500000 + (gross - 15000000) * 0.25;
-    if (gross <= 100000000) return 15000000 + (gross - 45000000) * 0.15;
-    return 23250000 + (gross - 100000000) * 0.02;
+    var d;
+    if (gross <= 5000000) d = gross * 0.7;
+    else if (gross <= 15000000) d = 3500000 + (gross - 5000000) * 0.4;
+    else if (gross <= 45000000) d = 7500000 + (gross - 15000000) * 0.15;
+    else if (gross <= 100000000) d = 12000000 + (gross - 45000000) * 0.05;
+    else d = 14750000 + (gross - 100000000) * 0.02;
+    return Math.min(d, RATE.earnedDeductionMax);
   }
 
   function incomeTax(base) {
@@ -432,21 +444,26 @@
     var taxable = monthlyGross - mealExempt;
 
     var pensionBase = Math.min(Math.max(taxable, RATE.pensionMin), RATE.pensionMax);
-    var pension = floor10(pensionBase * RATE.pension);
-    var health = floor10(taxable * RATE.health);
-    var ltc = floor10(health * RATE.ltcOfHealth);
-    var employ = floor10(taxable * RATE.employ);
+    // 요율: 국민연금 4.75% = 475/10000, 건강보험 3.595% = 3595/100000,
+    //       장기요양 = 건강보험료의 13.14% = 1314/10000, 고용보험 0.9% = 9/1000
+    var pension = floor10Ratio(pensionBase, 475, 10000);
+    var health = floor10Ratio(taxable, 3595, 100000);
+    var ltc = floor10Ratio(health, 1314, 10000);
+    var employ = floor10Ratio(taxable, 9, 1000);
 
     var gross = taxable * 12;
     var earned = Math.max(0, gross - earnedDeduction(gross));
-    var base = Math.max(0, earned - RATE.basicDeduction * dependents - pension * 12 - health * 12 - RATE.standardCredit);
-    base = Math.floor(base);
+    // 소득공제: 기본공제 + 연금보험료 공제 + 건강보험료(장기요양 포함)·고용보험료 공제
+    var base = Math.max(0, earned - RATE.basicDeduction * dependents
+      - (pension + health + ltc + employ) * 12);
+    base = Math.floor(base + 1e-9);
     var calculated = incomeTax(base);
     var credit = earnedTaxCredit(calculated, gross);
-    var finalTax = Math.max(0, calculated - credit - childCredit(children));
+    // 세액공제: 근로소득세액공제 + 표준세액공제 13만 원 + 자녀세액공제 (결정세액 최소 0원)
+    var finalTax = Math.max(0, calculated - credit - RATE.standardCredit - childCredit(children));
 
     var tax = floor10(finalTax / 12);
-    var local = floor10(tax * 0.1);
+    var local = floor10(tax / 10);
     var deductions = pension + health + ltc + employ + tax + local;
     var net = round0(monthlyGross) - deductions;
 
