@@ -708,7 +708,7 @@
     setText('#v-net-sub', empty ? '퇴직소득세 계산 전'
       : (t.total > 0 ? '퇴직소득세·지방소득세 ' + fmt(t.total) + '원' : '퇴직소득세 0원'));
     setText('#v-irp', empty ? '—' : won(sev));
-    setText('#v-irp-sub', empty ? 'IRP로 옮기면 과세 이연' : '당장 내는 세금 0원 · 연금 수령 시 30~40% 감면');
+    setText('#v-irp-sub', empty ? 'IRP로 옮기면 과세 이연' : '당장 내는 세금 0원 · 연금 수령 시 30~50% 감면');
 
     setText('#v-row-payr', unit === 'total' ? '3개월' : '월급×3');
     setRow('#v-row-pay3', pay3m);
@@ -751,7 +751,7 @@
     } else if (t.total <= 0) {
       msg = '세전 퇴직금 <strong>' + fmt(sev) + '원</strong>은 근속연수공제·환산급여공제 안에 들어 퇴직소득세가 <strong>0원</strong>입니다. 일시금으로 받아도 IRP로 이체해도 실수령액이 같습니다.';
     } else {
-      msg = '일시금으로 받으면 퇴직소득세·지방소득세 <strong>' + fmt(t.total) + '원</strong>을 뗀 <strong>' + fmt(sev - t.total) + '원</strong>이 실수령액입니다. IRP로 이체하면 당장 내는 세금은 <strong>0원</strong>이고, 55세 이후 연금으로 받을 때 퇴직소득세의 30~40%만 냅니다.';
+      msg = '일시금으로 받으면 퇴직소득세·지방소득세 <strong>' + fmt(t.total) + '원</strong>을 뗀 <strong>' + fmt(sev - t.total) + '원</strong>이 실수령액입니다. IRP로 이체하면 당장 내는 세금은 <strong>0원</strong>이고, 55세 이후 연금으로 나눠 받을 때는 퇴직소득세의 50~70%만 냅니다(수령연차에 따라 30~50% 감면).';
     }
     var insight = $('#v-insight');
     if (insight) insight.innerHTML = msg;
