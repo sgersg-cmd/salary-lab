@@ -730,7 +730,7 @@
       setRow('#v-row-total', sev);
       setText('#v-row-totalr', '× 30 × ' + yearsText);
       setRow('#v-row-yrded', -t.yearDed);
-      setText('#v-row-yrdedr', taxYears + '년');
+      setText('#v-row-yrdedr', '근속 ' + taxYears + '년');
       setRow('#v-row-conv', t.conv);
       setRow('#v-row-convded', -t.convDed);
       setText('#v-row-convdedr', convBandLabel(t.conv));
@@ -985,7 +985,7 @@
     var insight = $('#l-insight');
     if (insight) insight.innerHTML = msg;
 
-    setText('#l-row-months', months > 0 ? months + '회' : '—');
+    setText('#l-row-months', months > 0 ? '총 ' + months + '회 중' : '—');
     setText('#l-row-rate', '월 ' + (Math.round(annualRate / 12 * 1000) / 1000) + '%');
 
     /* 비율 막대: 총 상환액 중 원금과 이자 */

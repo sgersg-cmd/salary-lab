@@ -96,7 +96,7 @@
           "name": "자녀 나이도 따지나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "2026년 귀속 자녀세액공제는 9세 이상 자녀부터 적용됩니다. 9세 미만 자녀는 기본공제(부양가족 수)에는 들어가지만 자녀세액공제에서는 빠집니다. 이 계산기는 입력한 자녀 수를 모두 9세 이상으로 보고 계산하므로, 어린 자녀가 있으면 실제보다 세금이 조금 적게 나올 수 있습니다."
+            "text": "2026년 귀속 자녀세액공제는 9세 이상 자녀부터 적용됩니다. 9세 미만 자녀는 기본공제(부양가족 수)에는 들어가지만 자녀세액공제에서는 빠지므로, '9세 이상 자녀' 칸에는 9세 이상 자녀만 넣으세요."
           }
         },
         {
@@ -160,7 +160,7 @@
           "name": "중간정산을 받았으면 어떻게 계산하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "중간정산을 받으면 그 시점까지의 퇴직금은 정산으로 끝나고, 계속근로기간은 정산 시점부터 새로 계산합니다. 중간정산은 무주택자 주택 구입, 배우자·본인·부양가족의 6개월 이상 요양, 임금피크제 등 법령에 정한 사유가 있고 근로자가 요청할 때만 할 수 있습니다. 이 계산기의 근속일수에는 정산 이후 기간만 넣으세요."
+            "text": "중간정산을 받으면 그 시점까지의 퇴직금은 정산으로 끝나고, 계속근로기간은 정산 시점부터 새로 계산합니다. 중간정산은 무주택자 주택 구입, 배우자·본인·부양가족의 6개월 이상 요양, 임금피크제 등 법령에 정한 사유가 있고 근로자가 요청할 때만 할 수 있습니다. 이 계산기의 재직일수에는 정산 이후 기간만 넣으세요."
           }
         },
         {
@@ -342,7 +342,7 @@
             <form class="form" autocomplete="off" onsubmit="return false">
               <div class="sec">
                 <h2>내 연봉 넣기</h2>
-                <p>세전 금액</p>
+                <p>세전 금액 (세금 떼기 전)</p>
               </div>
 
               <div class="fields">
@@ -386,14 +386,14 @@
                     </div>
                   </div>
                   <div class="field">
-                    <div class="field-label"><label for="s-child">20세 이하 자녀</label></div>
+                    <div class="field-label"><label for="s-child">9세 이상 자녀</label></div>
                     <div class="box">
                       <input id="s-child" class="sm" type="text" inputmode="numeric" value="0" data-count>
                       <span class="u">명</span>
                     </div>
                   </div>
                 </div>
-                <p class="foot">회사가 식사를 따로 주지 않고 돈으로 주는 식대는 월 20만 원까지 세금을 떼지 않습니다. 부양가족은 본인을 포함해 넣고, 자녀는 9세 이상부터 세금이 더 줄어듭니다.</p>
+                <p class="foot">회사가 식사를 따로 주지 않고 돈으로 주는 식대는 월 20만 원까지 세금을 떼지 않습니다. 부양가족은 본인을 포함해 배우자·부모님·자녀를 넣습니다. 자녀는 9세 이상부터 세금이 더 줄어듭니다.</p>
               </div>
 
               <div class="divider"></div>
@@ -402,7 +402,7 @@
                 <h2>공제 내역 (빠지는 돈)</h2>
                 <p>내가 내는 몫</p>
               </div>
-              <p class="foot sec-foot">국민연금은 기준소득월액 410,000~6,590,000원 범위에서, 건강보험료는 비과세 식대를 뺀 월급에 붙습니다. 회사가 내는 몫은 넣지 않았습니다.</p>
+              <p class="foot sec-foot">국민연금은 기준소득월액(보험료 기준 월급) 410,000~6,590,000원 범위에서 떼고, 건강보험료는 비과세 식대를 뺀 월급에 붙습니다. 회사 몫은 뺐습니다.</p>
 
               <div class="band">
                 <div class="band-h"><span>같은 조건, 다른 연봉</span><span>실수령액</span><span>공제율</span></div>
@@ -439,7 +439,7 @@
                     <div class="v"><span id="s-lg-ins">385,440</span><small id="s-pc-ins">9.3%</small></div>
                   </li>
                   <li class="lg">
-                    <div class="k"><i class="c"></i>소득세</div>
+                    <div class="k"><i class="c"></i>세금</div>
                     <div class="v"><span id="s-lg-tax">215,560</span><small id="s-pc-tax">5.2%</small></div>
                   </li>
                 </ul>
@@ -504,7 +504,7 @@
                     <label id="v-mode-label">근무 기간</label>
                     <div class="segmented inline" role="radiogroup" aria-labelledby="v-mode-label">
                       <label><input type="radio" name="v-mode" value="date" checked><span>날짜</span></label>
-                      <label><input type="radio" name="v-mode" value="days"><span>근속일수</span></label>
+                      <label><input type="radio" name="v-mode" value="days"><span>재직일수</span></label>
                     </div>
                   </div>
                   <div class="f2" id="v-date-fields">
@@ -545,7 +545,7 @@
                     <input id="v-pay" type="text" inputmode="numeric" value="4,000,000" data-money aria-label="월급">
                     <span class="u" id="v-pay-unit">원 / 월</span>
                   </div>
-                  <p class="foot">세전 금액으로 넣으세요. '3개월 합계'를 고르면 최근 3개월에 받은 급여 총액을 바로 넣을 수 있습니다.</p>
+                  <p class="foot">세금 떼기 전 금액으로 넣으세요. '3개월 합계'를 고르면 최근 3개월에 받은 급여 총액을 바로 넣을 수 있습니다.</p>
                 </div>
 
                 <div class="f2">
@@ -557,7 +557,7 @@
                     </div>
                   </div>
                   <div class="field">
-                    <div class="field-label"><label for="v-leave">미사용 연차수당</label><span class="field-hint">선택 · 3/12 반영</span></div>
+                    <div class="field-label"><label for="v-leave">못 쓴 연차수당</label><span class="field-hint">선택 · 3/12 반영</span></div>
                     <div class="box">
                       <input id="v-leave" class="sm" type="text" inputmode="numeric" value="" placeholder="0" data-money>
                       <span class="u">원</span>
@@ -578,7 +578,7 @@
                 <ul class="memo-list">
                   <li>1일 평균임금 = (최근 3개월 급여 + 상여금 × 3/12 + 연차수당 × 3/12) ÷ 최근 3개월 총일수</li>
                   <li>세전 퇴직금 = 1일 평균임금 × 30일 × (재직일수 ÷ 365)</li>
-                  <li>평균임금이 통상임금보다 적으면 통상임금을 기준으로 계산합니다(근로기준법 제2조 제2항).</li>
+                  <li>평균임금이 통상임금(매달 고정으로 받는 돈)보다 적으면 통상임금을 기준으로 계산합니다(근로기준법 제2조 제2항).</li>
                 </ul>
               </div>
 
@@ -609,7 +609,7 @@
                   <div class="s" id="v-net-sub">퇴직소득세·지방소득세 296,521원</div>
                 </div>
                 <div class="irp-card on">
-                  <div class="k">IRP로 이체하면<span>당장 내는 세금 0원</span></div>
+                  <div class="k">IRP로 이체하면<span>개인형 퇴직연금 계좌</span></div>
                   <div class="v" id="v-irp">19,565,217원</div>
                   <div class="s" id="v-irp-sub">당장 내는 세금 0원 · 연금 수령 시 30~50% 감면</div>
                 </div>
@@ -661,7 +661,7 @@
             <form class="form" autocomplete="off" onsubmit="return false">
               <div class="sec">
                 <h2>내 월급과 남은 연차</h2>
-                <p>세전 금액</p>
+                <p>세전 금액 (세금 떼기 전)</p>
               </div>
 
               <div class="fields">
@@ -807,14 +807,14 @@
             <form class="form" autocomplete="off" onsubmit="return false">
               <div class="sec">
                 <h2>내 퇴직 조건 넣기</h2>
-                <p>세전 금액</p>
+                <p>세전 금액 (세금 떼기 전)</p>
               </div>
 
               <div class="fields">
                 <div class="field">
                   <div class="field-label">
                     <label for="u-pay">퇴직 전 3개월 평균 월급</label>
-                    <span class="field-hint">세전</span>
+                    <span class="field-hint">세금 떼기 전</span>
                   </div>
                   <div class="box">
                     <input id="u-pay" type="text" inputmode="numeric" value="3,000,000" data-money>
@@ -865,8 +865,8 @@
               <div class="memo">
                 <ul class="memo-list">
                   <li>이직 전 18개월 중 고용보험 가입기간이 180일 이상이어야 합니다.</li>
-                  <li>권고사직, 계약기간 만료처럼 본인 의사가 아닌 퇴사여야 합니다.</li>
-                  <li>일할 의사와 능력이 있고, 실업 인정일마다 재취업 활동을 확인받아야 합니다.</li>
+                  <li>권고사직(회사 권유로 퇴사), 계약기간 만료처럼 본인 의사가 아닌 퇴사여야 합니다.</li>
+                  <li>일할 의사와 능력이 있고, 실업 인정일(고용센터 확인일)마다 재취업 활동을 확인받아야 합니다.</li>
                 </ul>
               </div>
 
@@ -884,7 +884,7 @@
             <aside class="res" aria-label="실업급여 계산 결과">
               <div class="res-top">
                 <span class="lb">총 예상 수령액</span>
-                <span class="cap">2026년 이직자 · 세전 기준</span>
+                <span class="cap">2026년 이직자 · 세금 없음</span>
               </div>
               <p class="result-main" data-result="unemployment" aria-live="polite"><span id="u-total">11,888,640</span><span class="w">원</span></p>
               <p class="res-sub" id="u-sub">1일 66,048원 × 180일</p>
@@ -908,7 +908,7 @@
                 <div class="tr"><span class="k">적용 기준</span><span class="r">상·하한</span><span class="v" id="u-row-apply">하한 적용</span></div>
                 <div class="tr"><span class="k">1일 구직급여</span><span class="r">적용</span><span class="v" id="u-row-daily">66,048원</span></div>
                 <div class="tr"><span class="k">소정급여일수</span><span class="r">별표 1</span><span class="v" id="u-row-days">180일</span></div>
-                <div class="tr sum"><span class="k">총 예상 수령액</span><span class="r">세전</span><span class="v" id="u-row-total">11,888,640원</span></div>
+                <div class="tr sum"><span class="k">총 예상 수령액</span><span class="r">세금 없음</span><span class="v" id="u-row-total">11,888,640원</span></div>
               </div>
 
               <div class="insight" id="u-insight">이 조건에서는 최소 금액인 <strong>66,048원</strong>이 적용됩니다. 월급이 <strong>3,349,000원</strong>을 넘으면 월급의 60%가 이보다 커집니다.</div>
@@ -1103,7 +1103,7 @@
       <details class="basis-details" id="basis">
         <summary>
           <span class="bd-t">계산 기준 자세히 보기</span>
-          <span class="bd-s">4대보험 요율·소득세·퇴직금·통상임금·구직급여·대출 상환 공식과 예시</span>
+          <span class="bd-s">4대보험 요율·소득세·퇴직금·연차수당·실업급여·대출이자 공식과 예시</span>
           <span class="bd-ic" aria-hidden="true"></span>
         </summary>
         <div class="basis-body">
@@ -1215,7 +1215,7 @@
           </details>
           <details>
             <summary>자녀 나이도 따지나요?</summary>
-            <p>2026년 귀속 자녀세액공제는 9세 이상 자녀부터 적용됩니다. 9세 미만 자녀는 기본공제(부양가족 수)에는 들어가지만 자녀세액공제에서는 빠집니다. 이 계산기는 입력한 자녀 수를 모두 9세 이상으로 보고 계산하므로, 어린 자녀가 있으면 실제보다 세금이 조금 적게 나올 수 있습니다.</p>
+            <p>2026년 귀속 자녀세액공제는 9세 이상 자녀부터 적용됩니다. 9세 미만 자녀는 기본공제(부양가족 수)에는 들어가지만 자녀세액공제에서는 빠지므로, '9세 이상 자녀' 칸에는 9세 이상 자녀만 넣으세요.</p>
           </details>
           <details>
             <summary>맞벌이면 부양가족 수를 어떻게 하나요?</summary>
@@ -1335,7 +1335,7 @@
           </details>
           <details>
             <summary>중간정산을 받았으면 어떻게 계산하나요?</summary>
-            <p>중간정산을 받으면 그 시점까지의 퇴직금은 정산으로 끝나고, 계속근로기간은 정산 시점부터 새로 계산합니다. 중간정산은 무주택자 주택 구입, 배우자·본인·부양가족의 6개월 이상 요양, 임금피크제 등 법령에 정한 사유가 있고 근로자가 요청할 때만 할 수 있습니다. 이 계산기의 근속일수에는 정산 이후 기간만 넣으세요.</p>
+            <p>중간정산을 받으면 그 시점까지의 퇴직금은 정산으로 끝나고, 계속근로기간은 정산 시점부터 새로 계산합니다. 중간정산은 무주택자 주택 구입, 배우자·본인·부양가족의 6개월 이상 요양, 임금피크제 등 법령에 정한 사유가 있고 근로자가 요청할 때만 할 수 있습니다. 이 계산기의 재직일수에는 정산 이후 기간만 넣으세요.</p>
           </details>
         </div>
 
@@ -1632,7 +1632,7 @@
     </div>
     <div class="footer-note">
       <p>계산 결과는 참고용입니다. 실제 금액은 회사 규정, 고용센터 심사, 금융기관 약정에 따라 달라질 수 있으며, 세무·법률 판단은 전문가와 상담하세요.</p>
-      <p>© 2026 월급연구소 · Salary Research Lab · 최근 고친 날 2026. 12. 18.</p>
+      <p>© 2026 월급연구소 · Salary Research Lab · 최근 고친 날 2026. 12. 22.</p>
     </div>
   </div>
 </footer>
