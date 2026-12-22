@@ -1,0 +1,123 @@
+{
+  "total": 23,
+  "passed": 23,
+  "failed": 0,
+  "console_errors": [],
+  "checks": [
+    {
+      "name": "[1280] 페이지 가로 넘침 0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "[1280] 자녀 라벨 '9세 이상 자녀' + 힌트 '2026년 기준' 한 줄·겹침 없음",
+      "ok": true,
+      "detail": "{'text': '2026년 기준', 'label': '9세 이상 자녀', 'labelLines': 1, 'hintLines': 1, 'overlap': False, 'gap': 188, 'hintRight': 730, 'fieldRight': 730}"
+    },
+    {
+      "name": "[1280] 자녀 FAQ JSON-LD = 화면 FAQ 100% 일치 (27문항)",
+      "ok": true,
+      "detail": "{'ld': 27, 'body': 27, 'same': True}"
+    },
+    {
+      "name": "[1280] 실업급여 탭 가로 넘침 0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "[1280] 실업급여 안내·2027년 블록 잘림 없음",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "[390] 페이지 가로 넘침 0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "[390] 자녀 라벨 '9세 이상 자녀' + 힌트 '2026년 기준' 한 줄·겹침 없음",
+      "ok": true,
+      "detail": "{'text': '2026년 기준', 'label': '9세 이상 자녀', 'labelLines': 1, 'hintLines': 1, 'overlap': False, 'gap': 47, 'hintRight': 360, 'fieldRight': 360}"
+    },
+    {
+      "name": "[390] 자녀 FAQ JSON-LD = 화면 FAQ 100% 일치 (27문항)",
+      "ok": true,
+      "detail": "{'ld': 27, 'body': 27, 'same': True}"
+    },
+    {
+      "name": "[390] 자녀 FAQ 문단별 4줄 이하",
+      "ok": true,
+      "detail": "[{'lines': 2, 'chars': 51}, {'lines': 4, 'chars': 132}, {'lines': 3, 'chars': 77}, {'lines': 4, 'chars': 122}]"
+    },
+    {
+      "name": "[390] 실업급여 탭 가로 넘침 0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "[390] 실업급여 안내·2027년 블록 잘림 없음",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "[390] 2027년 안내 문단별 4줄 이하",
+      "ok": true,
+      "detail": "[3, 2, 4, 3]"
+    },
+    {
+      "name": "[360] 페이지 가로 넘침 0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "[360] 자녀 라벨 '9세 이상 자녀' + 힌트 '2026년 기준' 한 줄·겹침 없음",
+      "ok": true,
+      "detail": "{'text': '2026년 기준', 'label': '9세 이상 자녀', 'labelLines': 1, 'hintLines': 1, 'overlap': False, 'gap': 32, 'hintRight': 330, 'fieldRight': 330}"
+    },
+    {
+      "name": "[360] 자녀 FAQ JSON-LD = 화면 FAQ 100% 일치 (27문항)",
+      "ok": true,
+      "detail": "{'ld': 27, 'body': 27, 'same': True}"
+    },
+    {
+      "name": "[360] 실업급여 탭 가로 넘침 0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "[360] 실업급여 안내·2027년 블록 잘림 없음",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "[320] 페이지 가로 넘침 0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "[320] 자녀 라벨 '9세 이상 자녀' + 힌트 '2026년 기준' 한 줄·겹침 없음",
+      "ok": true,
+      "detail": "{'text': '2026년 기준', 'label': '9세 이상 자녀', 'labelLines': 1, 'hintLines': 1, 'overlap': False, 'gap': 12, 'hintRight': 290, 'fieldRight': 290}"
+    },
+    {
+      "name": "[320] 자녀 FAQ JSON-LD = 화면 FAQ 100% 일치 (27문항)",
+      "ok": true,
+      "detail": "{'ld': 27, 'body': 27, 'same': True}"
+    },
+    {
+      "name": "[320] 실업급여 탭 가로 넘침 0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "[320] 실업급여 안내·2027년 블록 잘림 없음",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "콘솔·페이지 오류 0건",
+      "ok": true,
+      "detail": "[]"
+    }
+  ]
+}
