@@ -1,0 +1,106 @@
+{
+  "url": "https://sgersg-cmd.github.io/salary-lab/",
+  "checked_at": "2026-12-22 12:56:55",
+  "http": {
+    "desktop": 200,
+    "mobile": 200
+  },
+  "copy": {
+    "세전 금액 (세금 떼기 전)": true,
+    "9세 이상 자녀": true,
+    "배우자·부모님·자녀를 넣습니다": true,
+    "기준소득월액(보험료 기준 월급)": true,
+    "<i class=\"c\"></i>세금": true,
+    ">재직일수</span>": true,
+    "못 쓴 연차수당": true,
+    "통상임금(매달 고정으로 받는 돈)": true,
+    "개인형 퇴직연금 계좌": true,
+    "권고사직(회사 권유로 퇴사)": true,
+    "실업 인정일(고용센터 확인일)": true,
+    "세금 없음": true,
+    "연차수당·실업급여·대출이자 공식과 예시": true,
+    "최근 고친 날 2026. 12. 22.": true,
+    "app.js: 총 360회 중": true,
+    "app.js: 근속 + taxYears": true,
+    "FAQ JSON-LD = 본문 27개": true
+  },
+  "viewports": {
+    "desktop": {
+      "http": 200,
+      "tabs": {
+        "salary": {
+          "result": "3,565,667",
+          "docOver": 0,
+          "bodyOver": 0,
+          "clipped": []
+        },
+        "severance": {
+          "result": "19,565,217",
+          "docOver": 0,
+          "bodyOver": 0,
+          "clipped": []
+        },
+        "annual": {
+          "result": "574,163",
+          "docOver": 0,
+          "bodyOver": 0,
+          "clipped": []
+        },
+        "unemployment": {
+          "result": "11,888,640",
+          "docOver": 0,
+          "bodyOver": 0,
+          "clipped": []
+        },
+        "loan": {
+          "result": "1,520,056",
+          "docOver": 0,
+          "bodyOver": 0,
+          "clipped": []
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    },
+    "mobile": {
+      "http": 200,
+      "tabs": {
+        "salary": {
+          "result": "3,565,667",
+          "docOver": 0,
+          "bodyOver": 0,
+          "clipped": []
+        },
+        "severance": {
+          "result": "19,565,217",
+          "docOver": 0,
+          "bodyOver": 0,
+          "clipped": []
+        },
+        "annual": {
+          "result": "574,163",
+          "docOver": 0,
+          "bodyOver": 0,
+          "clipped": []
+        },
+        "unemployment": {
+          "result": "11,888,640",
+          "docOver": 0,
+          "bodyOver": 0,
+          "clipped": []
+        },
+        "loan": {
+          "result": "1,520,056",
+          "docOver": 0,
+          "bodyOver": 0,
+          "clipped": []
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "failedRequests": []
+    }
+  },
+  "ok": true
+}
